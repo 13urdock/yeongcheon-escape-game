@@ -4,7 +4,7 @@ import { assembleContent } from '../content';
 import { createInitialState } from '../engine';
 
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
-  id, name: id, backgrounds: { morning: `${id}.png` }, lodging: false, connections: [], activities: [], snakeCanAppear: false, ...extra,
+  id, name: id, background: `${id}.png`, lodging: false, connections: [], activities: [], snakeCanAppear: false, ...extra,
 });
 const scene = (id: string, placeId: string, extra: Partial<Scene> = {}): Scene => ({
   id, placeId, normalText: `${id} text`, choices: [], isEnding: false, ...extra,

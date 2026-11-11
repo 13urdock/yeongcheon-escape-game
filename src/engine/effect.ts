@@ -2,6 +2,7 @@
 // (필드 이름은 overlay지만 팝업은 없음 — 문구는 화면의 스토리 영역에 덧붙는다)
 import type { EffectWithOverlay, EndingType, GameContent, GameState } from '../types';
 import { DAY_START_MIN, FLAG_TRAVEL_DISCOUNT, ITEM_CAT, ITEM_DOG, LAST_DAY } from '../constants';
+import { ui } from '../i18n';
 
 export interface EffectResult {
   state: GameState;
@@ -43,12 +44,12 @@ function applyOne(s: GameState, e: EffectWithOverlay, content: GameContent): One
       let companion = s.companion;
       if (e.itemId === ITEM_DOG) companion = 'dog';
       if (e.itemId === ITEM_CAT) companion = 'cat';
-      return { state: { ...s, items, companion }, overlay: custom ?? `${item?.name ?? e.itemId}을(를) 얻었다` };
+      return { state: { ...s, items, companion }, overlay: custom ?? ui().gotItem(item?.name ?? e.itemId) };
     }
     case 'removeItem': {
       const item = content.items[e.itemId];
       const companion = (e.itemId === ITEM_DOG && s.companion === 'dog') || (e.itemId === ITEM_CAT && s.companion === 'cat') ? null : s.companion;
-      return { state: { ...s, items: s.items.filter((x) => x !== e.itemId), companion }, overlay: custom ?? `${item?.name ?? e.itemId}을(를) 잃었다` };
+      return { state: { ...s, items: s.items.filter((x) => x !== e.itemId), companion }, overlay: custom ?? ui().lostItem(item?.name ?? e.itemId) };
     }
     case 'setFlag':
       return { state: { ...s, flags: { ...s.flags, [e.key]: e.value } }, overlay: custom };
@@ -57,13 +58,13 @@ function applyOne(s: GameState, e: EffectWithOverlay, content: GameContent): One
       return { state: { ...s, flags: { ...s.flags, [e.key]: cur + e.amount } }, overlay: custom };
     }
     case 'addGrapes':
-      return { state: { ...s, grapes: s.grapes + e.amount }, overlay: custom ?? `포도알 +${e.amount}` };
+      return { state: { ...s, grapes: s.grapes + e.amount }, overlay: custom ?? ui().grapesPlus(e.amount) };
     case 'spendGrapes':
-      return { state: { ...s, grapes: Math.max(0, s.grapes - e.amount) }, overlay: custom ?? `포도알 -${e.amount}` };
+      return { state: { ...s, grapes: Math.max(0, s.grapes - e.amount) }, overlay: custom ?? ui().grapesMinus(e.amount) };
     case 'strike':
-      return { state: { ...s, strikes: s.strikes + 1 }, overlay: custom ?? '…무언가 잘못됐다는 느낌이 든다' };
+      return { state: { ...s, strikes: s.strikes + 1 }, overlay: custom ?? ui().strikeDefault };
     case 'advanceTime':
-      return { state: { ...s, timeMinutes: s.timeMinutes + e.minutes }, overlay: custom ?? `${e.minutes}분이 흘렀다` };
+      return { state: { ...s, timeMinutes: s.timeMinutes + e.minutes }, overlay: custom ?? ui().timePassed(e.minutes) };
     case 'setCompanion': {
       // 동행 설정: 상대 동행 아이템은 인벤토리에서도 제거(배타)
       const remove = e.companion === 'dog' ? ITEM_CAT : e.companion === 'cat' ? ITEM_DOG : null;
@@ -73,20 +74,22 @@ function applyOne(s: GameState, e: EffectWithOverlay, content: GameContent): One
     case 'goToScene':
       return { state: s, goToSceneId: e.sceneId, overlay: custom };
     case 'nextDay': {
-      // 날짜 +1, 시각 리셋, 당일 한정 플래그 제거. 마지막 날이 끝나면 finished.
+      // 날짜 +1, 시각 리셋, 당일 한정 플래그·오늘 한 행동 기록 제거. 마지막 날이 끝나면 finished.
       const flags = { ...s.flags };
       delete flags[FLAG_TRAVEL_DISCOUNT];
       const day = s.day + 1;
-      const next: GameState = { ...s, day, timeMinutes: e.wakeMinutes ?? DAY_START_MIN, flags };
+      const next: GameState = { ...s, day, timeMinutes: e.wakeMinutes ?? DAY_START_MIN, flags, doneToday: [] };
       if (s.day >= LAST_DAY) return { state: next, finished: true, overlay: custom };
-      return { state: next, wakePlaceId: e.wakePlaceId, overlay: custom ?? `${day}일차 아침` };
+      return { state: next, wakePlaceId: e.wakePlaceId, overlay: custom ?? ui().morningOfDay(day) };
     }
     case 'finish':
       return { state: s, finished: true, overlay: custom };
+    case 'dispelSnake':
+      return { state: { ...s, snakeActiveInScene: false }, overlay: custom };
   }
 }
 
-// 엔딩 타입을 한국어 라벨로 (UI용)
+// 엔딩 타입을 현재 언어 라벨로 (UI용)
 export function endingLabel(t: EndingType): string {
-  return { bad: '배드 엔딩', normal: '노멀 엔딩', happy: '해피 엔딩', hidden: '히든 엔딩' }[t];
+  return ui().endingLabels[t];
 }

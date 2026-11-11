@@ -27,14 +27,15 @@ describe('evaluateEnding', () => {
   it('hidden 조건은 happy보다 우선한다', () => {
     const s = makeState(content, { items: ['dog'], flags: {
       helped_monks: true, heard_monk_story: true, bonglimsa_early: true,
-      prayed_at_bonglimsa: true, overheard_monk_story: true, defeated_snake_at_cave: true,
+      prayed_at_bonglimsa: true, overheard_monk_story: true, defeated_snake_at_cave: true, dog_defeated_snake: true,
     } });
     expect(evaluateEnding(s)).toBe('hidden');
   });
 
-  it('hidden은 강아지 없이도 성립한다', () => {
+  it('hidden은 동굴에서 강아지가 백사를 물리쳐야 성립한다 (2026-11-06)', () => {
     const s = makeState(content, { flags: { helped_monks: true, heard_monk_story: true, bonglimsa_early: true } });
-    expect(evaluateEnding(s)).toBe('hidden');
+    expect(evaluateEnding(s)).toBe('bad');
+    expect(evaluateEnding({ ...s, flags: { ...s.flags, dog_defeated_snake: true } })).toBe('hidden');
   });
 
   it('엔딩 씬을 타입으로 찾는다', () => {

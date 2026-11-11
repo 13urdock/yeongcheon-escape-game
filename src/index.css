@@ -88,6 +88,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 .note { margin: 4px 0 0; white-space: pre-wrap; word-break: keep-all; }
 .note.status { color: var(--status); font-weight: 700; font-size: 15px; }
 .note.warn { color: var(--warn); font-size: 15px; }
+.note.lead { margin: 0 0 12px; }
+.ending-lead { opacity: 0.75; }
 
 /* 선택지 목록: 위아래 가는 줄로만 구분 */
 .choices {
@@ -168,3 +170,50 @@ button.slot:active { background: var(--press); }
 .ending-body { margin: 0 0 28px; white-space: pre-wrap; word-break: keep-all; }
 
 .load-error { margin: 0; padding: 20px; color: var(--warn); white-space: pre-wrap; font-size: 13px; }
+
+/* 취하리 방명록 — 테이프로 붙인 메모지 판 (이 화면만 손그림 느낌, 그 외 화면 규칙과 별개) */
+.gb { margin: 4px 20px 18px; }
+.gb-board {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px;
+  max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 24px 14px 18px;
+  border: 2px solid var(--ink);
+  background: linear-gradient(160deg, #8db4d6 0 72%, #dcc8e3 72% 100%);
+}
+.gb-note {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 128px; padding: 20px 10px 8px;
+  background: #fffdf3; border: 2px solid #1a1a1a; border-radius: 3px 2px 4px 2px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
+}
+.gb-note::before {
+  content: ''; position: absolute; top: -10px; left: 50%; width: 48px; height: 18px;
+  transform: translateX(-50%) rotate(-5deg);
+  background: #f5d98b; border: 2px solid #1a1a1a; border-radius: 2px;
+}
+.gb-text { margin: 0; font-size: 15px; line-height: 1.5; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.gb-note.crooked .gb-text { font-style: italic; letter-spacing: 0.02em; transform: rotate(-1.2deg); }
+.gb-date { display: block; margin-top: 10px; font-size: 11px; color: var(--muted); text-align: right; }
+.gb-write { margin-top: 12px; }
+.gb-write textarea {
+  width: 100%; resize: none; font: inherit; font-size: 16px; line-height: 1.5;
+  padding: 10px; border: 2px solid var(--ink); background: #fffdf3; color: var(--ink);
+}
+.gb-write-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.gb-count { font-size: 12px; color: var(--muted); }
+.gb-post { padding: 6px 16px; border: 2px solid var(--ink); background: #f5d98b; font-weight: 700; }
+.gb-hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+/* 가방 아래 '알게 된 것' (2026-11-06) */
+.facts { margin-top: 20px; padding-top: 12px; border-top: 1px solid currentColor; }
+.facts h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.facts ul { margin: 0; padding-left: 18px; }
+.facts li { margin: 4px 0; font-size: 14px; line-height: 1.6; }
+.facts-empty { margin: 0; font-size: 14px; opacity: 0.6; }
+
+/* 시작 화면 오른쪽 위 언어 전환 (국기) */
+.start-screen { position: relative; }
+.lang-switch { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; display: flex; gap: 10px; z-index: 1; }
+.lang-switch .flag { display: block; width: 33px; height: 22px; padding: 0; border: 1px solid var(--line); opacity: 0.35; filter: grayscale(0.6); transition: opacity 0.15s; }
+.lang-switch .flag svg { display: block; width: 100%; height: 100%; }
+.lang-switch .flag.on { opacity: 1; filter: none; border-color: var(--ink); }

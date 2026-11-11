@@ -1,5 +1,6 @@
 // content/validate.ts — 조립된 GameContent의 참조 무결성 검사 (잘못된 id를 개발 중 조기 발견)
 import type { Choice, EffectWithOverlay, FlagCondition, GameContent } from '../types';
+import { ENDING_SCENE_RULES } from './rules/endingRules';
 
 export class ContentValidationError extends Error {
   constructor(public readonly problems: string[]) {
@@ -18,7 +19,7 @@ export function collectContentProblems(content: GameContent): string[] {
 
   // 장소
   for (const place of Object.values(content.places)) {
-    if (!place.backgrounds?.morning) p.push(`place '${place.id}': backgrounds.morning 누락(폴백 필수)`);
+    if (!place.background) p.push(`place '${place.id}': background 누락`);
     const entry = place.entrySceneId ?? `${place.id}_arrival`;
     if (!has(content.scenes, entry)) p.push(`place '${place.id}': 진입 씬 '${entry}' 없음`);
     for (const e of place.connections) {
@@ -61,6 +62,10 @@ export function collectContentProblems(content: GameContent): string[] {
   for (const t of ['bad', 'normal', 'happy', 'hidden']) {
     if (!endingTypes.has(t)) p.push(`엔딩 타입 '${t}'에 해당하는 엔딩 씬이 없음`);
   }
+  for (const r of ENDING_SCENE_RULES) {
+    const s = content.scenes[r.sceneId];
+    if (s && (!s.isEnding || s.endingType !== r.type)) p.push(`ENDING_SCENE_RULES: '${r.sceneId}'가 ${r.type} 엔딩 씬이 아님`);
+  }
 
   // 분기 규칙
   for (const r of Object.values(content.branchRules)) {
@@ -76,7 +81,6 @@ export function collectContentProblems(content: GameContent): string[] {
     if (!has(content.items, r.itemId)) p.push(`itemUseRule '${r.id}': itemId '${r.itemId}' 없음`);
     if (r.sceneId && !has(content.scenes, r.sceneId)) p.push(`itemUseRule '${r.id}': sceneId '${r.sceneId}' 없음`);
     if (r.placeId && !has(content.places, r.placeId)) p.push(`itemUseRule '${r.id}': placeId '${r.placeId}' 없음`);
-    if (!r.sceneId && !r.placeId) p.push(`itemUseRule '${r.id}': sceneId 또는 placeId 중 하나 필요`);
     if (r.requires) checkCondition(r.requires, `itemUseRule '${r.id}'`, content, p);
     checkEffects(r.effects, `itemUseRule '${r.id}'`, content, p);
   }

@@ -2,368 +2,768 @@
   {
     "id": "dolhalmae_intro",
     "placeId": "dolhalmae",
-    "isEnding": false,
-    "normalText": "[TODO] 1일차 09:00. 영천에 와인 체험을 하러 온 당신은 돌할매 앞에 서 있다.\n(칠월칠석을 앞둔 2박 3일 여행의 시작)",
+    "normalText": "영천공동축제를 사흘 앞둔 가을, 반복되는 일상에 지쳐 2박 3일 일정으로 영천행 기차에 올랐다. 달콤한 포도 와인을 맛보고 한적한 풍경 속에서 푹 쉬다 갈 생각이다. 도착하자마자 첫 코스로 들른 곳은 소원을 들어준다는 신비한 '돌할매'가 있는 공원. 다가오는 영천공동축제 덕분인지 제법 활기찬 분위기다. 내 차례가 되어 동그란 돌할매 앞에 섰다.",
     "choices": [
       {
         "id": "intro_lift",
-        "text": "돌을 들어 본다",
+        "text": "두 손을 모아 소원을 빌고 돌을 들어 본다",
         "isTrap": false,
+        "resultText": "\"어라?\" 두 손으로 돌을 감싸 쥐고 들어 올리자, 마치 속이 텅 빈 플라스틱 공처럼 깃털같이 가볍게 들려버린다. 영험한 돌이라더니 원래 이런 건가? 묘한 위화감이 든다.",
         "effects": [
           {
             "type": "setFlag",
             "key": "lifted_stone",
-            "value": true,
-            "overlay": "돌이… 생각보다 가볍다?"
+            "value": true
           }
         ],
-        "nextSceneId": "dolhalmae_arrival"
-      },
-      {
-        "id": "intro_skip",
-        "text": "그냥 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "dolhalmae_arrival"
+        "nextSceneId": "dolhalmae_arrival",
+        "background": "assets/bg/dolhalmae_lifting_stone.png"
       }
-    ]
+    ],
+    "isEnding": false
   },
   {
     "id": "dolhalmae_arrival",
     "placeId": "dolhalmae",
+    "normalText": "둥근 돌할매가 모셔진 작은 공원이다. 소원을 빌기 위해 찾아온 사람들이 진지한 표정으로 두 손을 모으고 차례를 기다리고 있다. 산기슭을 타고 내려오는 맑고 평화로운 공기가 묘하게 들뜬 마음을 차분하게 가라앉혀 준다.",
+    "choices": [
+      {
+        "id": "dolhalmae_wish",
+        "text": "줄을 서서 돌할매에게 다시 한번 소원을 빌어본다",
+        "isTrap": false,
+        "resultText": "두 손을 모아 다시 한번 소원을 빌고 돌을 들어 올렸다. 이번에도 돌은 깃털처럼 가볍게 쑥 들려 버린다. 아까 그건 기분 탓이 아니었나 보다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "dolhalmae_arrival",
+        "oncePerDay": true,
+        "background": "assets/bg/dolhalmae_lifting_stone.png"
+      },
+      {
+        "id": "dolhalmae_sign",
+        "text": "공원 한편에 세워진 돌할매 전설 안내판을 읽어본다",
+        "isTrap": false,
+        "resultText": "안내판 앞을 기웃거리며 글을 찬찬히 읽어 내려간다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "dolhalmae_legend",
+        "oncePerDay": true
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "dolhalmae_legend",
+    "placeId": "dolhalmae",
+    "normalText": "안내판에는 '소원을 빌고 난 뒤 돌의 무게가 처음보다 무겁게 느껴지거나 들리지 않으면 소원이 이루어진다'는 영천의 오랜 전설이 적혀 있다. 가만, 그럼 아침에 내가 돌을 들었을 때 플라스틱처럼 가볍게 들렸던 건 도대체 뭐지? 역시 뭔가 찜찜하다.",
+    "choices": [
+      {
+        "id": "dolhalmae_legend_back",
+        "text": "찜찜한 기분을 애써 털어내고 돌아선다",
+        "isTrap": false,
+        "resultText": "기분 탓일 거라 스스로를 다독이며 다시 발걸음을 옮겼다.",
+        "nextSceneId": "dolhalmae_arrival"
+      }
+    ],
     "isEnding": false,
-    "normalText": "[TODO] 돌할매 도착 본문 (백사 미등장)",
-    "choices": []
+    "background": "assets/bg/dolhalmae_legend.png"
   },
   {
     "id": "winery_arrival",
     "placeId": "winery",
-    "isEnding": false,
-    "normalText": "[TODO] 와이너리 도착 본문 (백사 미등장)",
-    "choices": []
-  },
-  {
-    "id": "bohyeonsan_arrival",
-    "placeId": "bohyeonsan",
-    "isEnding": false,
-    "normalText": "[TODO] 보현산 도착 본문 (백사 미등장)",
-    "choices": [],
-    "snakeText": "[TODO] 보현산 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "bohyeonsan_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "bohyeonsan_arrival"
-      },
-      {
-        "id": "bohyeonsan_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_bohyeonsan",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "bohyeonsan_arrival"
-      }
-    ]
-  },
-  {
-    "id": "eunhaesa_arrival",
-    "placeId": "eunhaesa",
-    "isEnding": false,
-    "normalText": "[TODO] 은해사 도착 본문 (백사 미등장)",
+    "normalText": "코끝을 스치는 달콤한 포도 향기가 가득한 널찍한 와이너리다. 영천의 풍부한 일조량을 맞고 자란 포도나무들이 끝없이 줄지어 있고, 안쪽의 서늘한 저장고에는 참나무 오크통이 빼곡하게 쌓여 있다. 여행의 낭만을 즐기며 지친 몸을 쉬어가기엔 이곳만한 장소가 없다.",
     "choices": [
       {
-        "id": "eunhaesa_sleep",
-        "text": "템플스테이로 하룻밤 묵는다",
+        "id": "winery_ask",
+        "text": "카운터에 있는 직원에게 영천 와인에 대해 물어본다",
         "isTrap": false,
+        "resultText": "앞치마를 두른 직원이 반갑게 웃으며 영천 와인의 특징을 설명해 주기 시작한다.",
         "effects": [
           {
-            "type": "nextDay",
-            "wakeMinutes": 300,
-            "wakePlaceId": "eunhaesa"
+            "type": "advanceTime",
+            "minutes": 10
           }
         ],
-        "nextSceneId": "eunhaesa_dawn_prayer"
+        "nextSceneId": "winery_story",
+        "oncePerDay": true
       }
     ],
-    "snakeText": "[TODO] 은해사 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "eunhaesa_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "eunhaesa_arrival"
-      },
-      {
-        "id": "eunhaesa_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_eunhaesa",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "eunhaesa_arrival"
-      }
-    ]
+    "isEnding": false
   },
   {
-    "id": "eunhaesa_dawn_prayer",
-    "placeId": "eunhaesa",
-    "isEnding": false,
-    "normalText": "[TODO] 새벽 5시. 목탁 소리에 눈을 뜬다. 새벽 예불이 시작된다.",
+    "id": "winery_story",
+    "placeId": "winery",
+    "normalText": "\"영천은 비가 적게 오고 햇빛이 쨍쨍해서 포도 농사에 아주 제격이랍니다. 와인 만들기 좋은 MBA(머루포도)는 영천이 전국에서 가장 많이 키우고요. 그 밖에도 여러 가지 포도로 빚은 와인이 있으니 하나씩 맛보세요.\" 직원의 자부심 넘치는 설명을 들으니 와인이 더 맛있게 느껴질 것 같다.",
     "choices": [
       {
-        "id": "dawn_prayer_join",
-        "text": "새벽 예불에 참여한다",
+        "id": "winery_story_back",
+        "text": "고개를 끄덕이며 감사 인사를 전한다",
         "isTrap": false,
+        "resultText": "직원과 가볍게 미소를 주고받은 뒤 다시 와이너리 구경을 나섰다.",
+        "nextSceneId": "winery_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "cityhall_arrival",
+    "placeId": "cityhall",
+    "normalText": "영천의 중심, 시청 앞 광장이다. 사흘 뒤 영천강변공원에서 열릴 영천공동축제를 알리는 현수막이 곳곳에 걸려 있고 사람들이 분주하게 오간다. 이곳을 기점으로 영천의 웬만한 관광지는 다 갈 수 있어 여행의 베이스캠프로 삼기 딱 좋다. 주변에 식당과 카페도 많아 잠시 쉬어가며 다음 행선지를 계획해 볼까 한다.",
+    "choices": [
+      {
+        "id": "cityhall_walk_start",
+        "text": "주변을 거닐며 들어갈 만한 가게나 공공시설을 찾아본다",
+        "isTrap": false,
+        "resultText": "광장 주변의 골목길로 들어섰다.",
         "effects": [
           {
             "type": "advanceTime",
-            "minutes": 60
-          },
-          {
-            "type": "setFlag",
-            "key": "attended_dawn_prayer",
-            "value": true,
-            "overlay": "새벽 예불을 마쳤다"
+            "minutes": 10
           }
         ],
-        "nextSceneId": "eunhaesa_arrival"
+        "nextSceneId": "cityhall_walk"
       },
       {
-        "id": "dawn_prayer_skip",
-        "text": "조금 더 잔다 (09:00까지)",
+        "id": "cityhall_sleep",
+        "text": "광장 한쪽에 마련된 임시 숙소 부스로 가서 체크인한다 (숙박)",
         "isTrap": false,
-        "effects": [
-          {
-            "type": "advanceTime",
-            "minutes": 240
-          }
-        ],
-        "nextSceneId": "eunhaesa_arrival"
-      }
-    ]
-  },
-  {
-    "id": "chwihari_arrival",
-    "placeId": "chwihari",
-    "isEnding": false,
-    "normalText": "[TODO] 취하리 청년마을 도착 본문 (백사 미등장)",
-    "choices": [
-      {
-        "id": "chwihari_sleep",
-        "text": "여기서 하룻밤 묵는다",
-        "isTrap": false,
+        "resultText": "영천공동축제 기간 동안 시청에서 운영하는 임시 숙소를 배정받았다. 오늘 하루의 피로를 씻어내기엔 충분하다.",
         "effects": [
           {
             "type": "nextDay"
           }
         ],
-        "nextSceneId": "chwihari_arrival"
-      }
-    ],
-    "snakeText": "[TODO] 취하리 청년마을 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "chwihari_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "chwihari_arrival"
+        "nextSceneId": "cityhall_arrival"
       },
       {
-        "id": "chwihari_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_chwihari",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "chwihari_arrival"
-      }
-    ]
-  },
-  {
-    "id": "bonglimsa_arrival",
-    "placeId": "bonglimsa",
-    "isEnding": false,
-    "normalText": "[TODO] 봉림사 도착 본문 (백사 미등장)",
-    "choices": [
-      {
-        "id": "bonglimsa_overhear",
-        "text": "[TODO] 스님들의 대화를 몰래 엿듣는다",
-        "isTrap": false,
-        "requires": {
-          "type": "not",
-          "condition": {
-            "type": "flagEquals",
-            "key": "overheard_monk_story",
-            "value": true
-          }
-        },
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "overheard_monk_story",
-            "value": true,
-            "overlay": "스님들의 이야기를 엿들었다"
-          }
-        ],
-        "nextSceneId": "bonglimsa_arrival"
-      }
-    ],
-    "snakeText": "[TODO] 봉림사 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "bonglimsa_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "bonglimsa_arrival"
-      },
-      {
-        "id": "bonglimsa_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_bonglimsa",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "bonglimsa_arrival"
-      }
-    ]
-  },
-  {
-    "id": "imgo_arrival",
-    "placeId": "imgo",
-    "isEnding": false,
-    "normalText": "[TODO] 임고서원 도착 본문 (백사 미등장)",
-    "choices": [],
-    "snakeText": "[TODO] 임고서원 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "imgo_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "imgo_arrival"
-      },
-      {
-        "id": "imgo_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_imgo",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "imgo_arrival"
-      }
-    ]
-  },
-  {
-    "id": "market_arrival",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 도착 본문 (백사 미등장)",
-    "choices": [
-      {
-        "id": "market_walk_start",
-        "text": "돌아다닌다",
-        "isTrap": false,
-        "nextSceneId": "market_walk"
-      },
-      {
-        "id": "market_buy_telescope",
-        "text": "망원경을 산다 (포도알 3)",
+        "id": "cityhall_final",
+        "text": "짐을 챙겨 시청 앞 광장으로 나선다 (여행의 끝)",
         "isTrap": false,
         "requires": {
           "type": "and",
           "conditions": [
             {
-              "type": "grapesGte",
-              "amount": 3
+              "type": "dayEquals",
+              "day": 3
             },
             {
-              "type": "notItem",
-              "itemId": "telescope"
+              "type": "timeAfter",
+              "minutes": 1200
             }
           ]
         },
+        "nextSceneId": "cityhall_finale"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "cityhall_finale",
+    "placeId": "cityhall",
+    "normalText": "어느덧 영천 여행의 마지막 날 밤이 깊었다. 내일 영천강변공원에서 열릴 영천공동축제를 앞두고, 시청 앞 광장에도 청사초롱이 은은하게 불을 밝히고 있다. 2박 3일 동안 영천 곳곳을 누비며 겪었던 기묘한 일들이 머릿속을 스쳐 지나간다. 이제 슬슬 기차역으로 향해 이 기나긴 여행의 마침표를 찍을 시간이다.",
+    "choices": [
+      {
+        "id": "cityhall_finale_go",
+        "text": "기차역으로 향한다",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "finish"
+          }
+        ]
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/cityhall_finale.png"
+  },
+  {
+    "id": "cityhall_walk",
+    "placeId": "cityhall",
+    "normalText": "시청 주변을 걷는다. 어디로 가 볼까?",
+    "choices": [
+      {
+        "id": "cityhall_walk_to_2",
+        "text": "오래된 다방 (입장 포도알 1)",
+        "isTrap": false,
         "effects": [
           {
             "type": "spendGrapes",
-            "amount": 3
+            "amount": 1
           },
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "cityhall_spot_2",
+        "oncePerDay": true,
+        "needs": {
+          "type": "grapesGte",
+          "amount": 1
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
+      },
+      {
+        "id": "cityhall_walk_to_3",
+        "text": "시립 도서관 북카페",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "cityhall_spot_3",
+        "oncePerDay": true
+      },
+      {
+        "id": "cityhall_walk_to_4",
+        "text": "전통 찻집 (입장 포도알 1)",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "spendGrapes",
+            "amount": 1
+          },
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "cityhall_spot_4",
+        "oncePerDay": true,
+        "needs": {
+          "type": "grapesGte",
+          "amount": 1
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
+      },
+      {
+        "id": "cityhall_walk_to_5",
+        "text": "관광 안내소",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 20
+          }
+        ],
+        "nextSceneId": "cityhall_spot_5",
+        "oncePerDay": true
+      },
+      {
+        "id": "cityhall_walk_to_6",
+        "text": "시장 길목 분식집 (입장 포도알 1)",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "spendGrapes",
+            "amount": 1
+          },
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "cityhall_spot_6",
+        "oncePerDay": true,
+        "needs": {
+          "type": "grapesGte",
+          "amount": 1
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
+      },
+      {
+        "id": "cityhall_walk_stop",
+        "text": "그만 돌아다닌다",
+        "isTrap": false,
+        "nextSceneId": "cityhall_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "cityhall_spot_2",
+    "placeId": "cityhall",
+    "normalText": "세월의 흔적이 묻어나는 낡은 소파에 앉아 달달한 다방 커피를 주문했다. 옆 테이블의 어르신들이 요즘 밤이면 보현산에 별이 참 잘 보인다는 이야기를 나누고 계신다.",
+    "snakeText": "낡은 다방 문을 열자 퀴퀴한 곰팡내가 훅 끼친다. 카운터에 앉아있던 마담이 기괴하게 웃으며 다가온다. \"학생, 피로 푸는 데는 내가 추천하는 '구'렁이 쓸'개'즙 차가 최고야. 한 잔 타줄까?\"",
+    "choices": [
+      {
+        "id": "cityhall_spot_2_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "know_bohyeon_stars",
+            "value": true,
+            "overlay": "알게 된 것: 보현산은 밤에 별이 잘 보인다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "cityhall_spot_2_snake_use",
+        "text": "피로 회복에 좋다니 한 잔 마셔본다",
+        "isTrap": true,
+        "resultText": "차를 한 모금 삼키자마자 위장이 타들어 가는 고통에 바닥을 뒹굴었다. 정신을 차려보니 나는 텅 빈 폐건물에 쓰러져 있었다.",
+        "nextSceneId": "cityhall_walk"
+      },
+      {
+        "id": "cityhall_spot_2_snake_notice",
+        "text": "재료가 수상해서 한사코 거절하고 나간다",
+        "isTrap": false,
+        "resultText": "마담의 표정이 순식간에 차갑게 굳는 것을 애써 외면하며 서둘러 다방을 빠져나왔다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_cityhall",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeCanAppear": true,
+    "isEnding": false,
+    "background": "assets/bg/cityhall_spot_2.png"
+  },
+  {
+    "id": "cityhall_spot_3",
+    "placeId": "cityhall",
+    "normalText": "조용한 도서관 북카페에 앉아 영천 향토사 책을 펼쳤다. 옛 기록을 보니 은해사 스님들이 무언가를 오랫동안 지켜왔다는 구절이 눈에 띈다.",
+    "snakeText": "책을 고르는데 창백한 얼굴의 사서가 등 뒤로 소리 없이 다가왔다. \"독서엔 간식이 필수죠. 제가 추천하는 '검'은 '귀'뚜라미 쿠키 한번 드셔보실래요? 아주 바삭해요.\"",
+    "choices": [
+      {
+        "id": "cityhall_spot_3_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "know_eunhaesa_secret",
+            "value": true,
+            "overlay": "알게 된 것: 은해사 스님들이 비밀을 알고 있을지 모른다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "cityhall_spot_3_snake_use",
+        "text": "호기심에 쿠키를 하나 베어 문다",
+        "isTrap": true,
+        "resultText": "입안에서 무언가 톡 터지며 비릿한 액체가 흘러나온다. 극심한 구역질과 함께 머리가 핑 돈다.",
+        "nextSceneId": "cityhall_walk"
+      },
+      {
+        "id": "cityhall_spot_3_snake_notice",
+        "text": "입맛이 없다며 정중히 거절하고 자리를 뜬다",
+        "isTrap": false,
+        "resultText": "사서는 아쉽다는 듯 입맛을 다셨다. 나는 도망치듯 도서관을 빠져나왔다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_cityhall",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeCanAppear": true,
+    "isEnding": false,
+    "background": "assets/bg/cityhall_spot_3.png"
+  },
+  {
+    "id": "cityhall_spot_4",
+    "placeId": "cityhall",
+    "normalText": "은은한 쌍화차 향기가 풍기는 찻집에 들어왔다. 주인 할머니가 넉넉한 인심으로 차와 함께 약밥을 내어주신다. 마음이 따뜻해지는 공간이다.",
+    "snakeText": "찻집에 들어서자 한약재 냄새 대신 축축한 물비린내가 진동한다. 주인이 붉은 눈으로 나를 응시하며 묻는다. \"새로 온 손님이네. 오늘은 특별히 '가'마솥에 달인 '거'머리 차를 추천해 주지.\"",
+    "choices": [
+      {
+        "id": "cityhall_spot_4_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "cityhall_spot_4_snake_use",
+        "text": "몸에 좋으려니 하고 꾹 참고 마신다",
+        "isTrap": true,
+        "resultText": "목구멍으로 꿀럭꿀럭 무언가 살아서 넘어가는 끔찍한 감각에 그만 정신을 잃고 말았다.",
+        "nextSceneId": "cityhall_walk"
+      },
+      {
+        "id": "cityhall_spot_4_snake_notice",
+        "text": "비위가 상해 도저히 못 먹겠다며 도망친다",
+        "isTrap": false,
+        "resultText": "등 뒤로 쉭쉭거리는 스산한 웃음소리가 따라붙는 것 같아 쉼 없이 달렸다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_cityhall",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeCanAppear": true,
+    "isEnding": false,
+    "background": "assets/bg/cityhall_spot_4.png"
+  },
+  {
+    "id": "cityhall_spot_5",
+    "placeId": "cityhall",
+    "normalText": "아늑한 관광 안내소에 들러 관광 안내 책자를 챙겼다. 직원분이 친절하게 영천공동축제 일정을 설명해 주셨다.",
+    "snakeText": "안내소에 들어가니 직원이 책상 밑에서 부스럭거리다 불쑥 고개를 내민다. 창백한 직원이 이빨을 드러내며 말한다. \"먼 길 오셨네요. 제가 당 보충용으로 추천하는 '기'름에 튀긴 '굼'벵이 사탕을 드릴게요.\"",
+    "choices": [
+      {
+        "id": "cityhall_spot_5_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "cityhall_spot_5_snake_use",
+        "text": "거절하기 민망해서 억지로 입에 넣는다",
+        "isTrap": true,
+        "resultText": "딱딱한 껍질이 씹히는 순간 참을 수 없는 악취가 코를 찌르며 그대로 바닥에 쓰러졌다.",
+        "nextSceneId": "cityhall_walk"
+      },
+      {
+        "id": "cityhall_spot_5_snake_notice",
+        "text": "알레르기가 있다고 핑계를 대고 서둘러 나온다",
+        "isTrap": false,
+        "resultText": "직원은 싸늘한 표정으로 혀를 날름거렸다. 나는 책자도 챙기지 못한 채 안내소를 탈출했다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_cityhall",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeCanAppear": true,
+    "isEnding": false,
+    "background": "assets/bg/cityhall_spot_5.png"
+  },
+  {
+    "id": "cityhall_spot_6",
+    "placeId": "cityhall",
+    "normalText": "매콤한 떡볶이 냄새를 참지 못하고 분식집에 자리를 잡았다. 쫄깃한 순대를 떡볶이 소스에 듬뿍 찍어 먹으니 피로가 확 풀린다.",
+    "snakeText": "떡볶이를 주문하려는데 주인이 미동도 없이 솥단지만 저으며 기이한 목소리로 말한다. \"학생, 오늘은 내가 추천하는 '간'장독에 빠진 '곱'등이 튀'김'을 먹고 가. 아주 별미야.\"",
+    "choices": [
+      {
+        "id": "cityhall_spot_6_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "cityhall_spot_6_snake_use",
+        "text": "배가 너무 고파서 주는 대로 집어 먹는다",
+        "isTrap": true,
+        "resultText": "질긴 무언가를 씹는 순간 입안에 퍼지는 끔찍한 맛에 비명을 지르며 헛구역질을 했다.",
+        "nextSceneId": "cityhall_walk"
+      },
+      {
+        "id": "cityhall_spot_6_snake_notice",
+        "text": "메뉴 이름이 괴상해서 뒷걸음질 치며 도망간다",
+        "isTrap": false,
+        "resultText": "분식집 주인은 고개도 돌리지 않은 채 솥단지만 계속 저었다. 등골이 오싹해졌다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_cityhall",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "cityhall_walk"
+      }
+    ],
+    "snakeCanAppear": true,
+    "isEnding": false,
+    "background": "assets/bg/cityhall_spot_6.png"
+  },
+  {
+    "id": "market_arrival",
+    "placeId": "market",
+    "normalText": "북적이는 영천공설시장이다. 짭조름한 돔배기 냄새와 구수한 곰탕 냄새가 골목을 채우고 있다. 이곳저곳에서 상인들이 활기차게 손님을 부르고 있으며, 잘 찾아보면 여행에 필요한 귀한 물건들을 구할 수 있을 것 같다.",
+    "snakeText": "북적이는 영천공설시장에 도착했다. 그런데 평소의 짭조름한 돔배기 냄새 대신 묘하게 축축하고 비릿한 냄새가 진동한다. 인파 속에서 한 상인이 내 팔을 덥석 잡더니 기괴한 목소리로 속삭인다. \"젊은이, 싸게 줄 테니 보고 가. 갓 뽑은 지네 독침, 싱싱한 쥐며느리 가루, 두꺼비 눈알까지 다 있어.\"",
+    "choices": [
+      {
+        "id": "market_walk_start",
+        "text": "시장 골목을 돌아다니며 구경한다",
+        "isTrap": false,
+        "resultText": "활기찬 시장 골목 안으로 발걸음을 옮겼다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_walk"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "market_snake_use",
+        "text": "신기한 마음에 좌판에 가까이 다가가 구경한다",
+        "isTrap": true,
+        "resultText": "물건을 쳐다보는 순간 역겨운 악취가 코를 찌르며 머리가 깨질 듯 아프다. 상인은 노란 눈을 번뜩이며 기분 나쁘게 웃고 있었다.",
+        "nextSceneId": "market_arrival"
+      },
+      {
+        "id": "market_snake_notice",
+        "text": "미친 사람이라 생각하고 팔을 뿌리치며 도망친다",
+        "isTrap": false,
+        "resultText": "뒤에서 스산한 쇳소리가 들렸지만, 인파 속으로 재빨리 숨어 위기를 넘겼다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_market",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "market_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "market_walk",
+    "placeId": "market",
+    "normalText": "시장 골목을 걷는다. 어디로 가 볼까?",
+    "choices": [
+      {
+        "id": "market_walk_to_1",
+        "text": "곰탕 골목",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_1"
+      },
+      {
+        "id": "market_walk_to_2",
+        "text": "돔배기 골목",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_2"
+      },
+      {
+        "id": "market_walk_to_3",
+        "text": "만물상 좌판",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_3"
+      },
+      {
+        "id": "market_walk_to_4",
+        "text": "렌터카 대여소",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_4"
+      },
+      {
+        "id": "market_walk_to_5",
+        "text": "식료품점",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_5"
+      },
+      {
+        "id": "market_walk_to_6",
+        "text": "청과물 가게",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "market_spot_6"
+      },
+      {
+        "id": "market_walk_stop",
+        "text": "그만 돌아다닌다",
+        "isTrap": false,
+        "nextSceneId": "market_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "market_spot_1",
+    "placeId": "market",
+    "normalText": "솥단지에서 끓고 있는 뽀얀 국물 냄새가 허기를 자극한다. 식욕이 돈다.",
+    "choices": [
+      {
+        "id": "market_spot_1_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "market_walk"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_1.png"
+  },
+  {
+    "id": "market_spot_2",
+    "placeId": "market",
+    "normalText": "영천의 특산물, 상어고기를 정성껏 손질하는 상인들의 손놀림이 분주하다.",
+    "choices": [
+      {
+        "id": "market_spot_2_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "know_dombaegi",
+            "value": true,
+            "overlay": "알게 된 것: 영천 돔배기는 훌륭한 제사 음식이다"
+          }
+        ],
+        "nextSceneId": "market_walk"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_2.png"
+  },
+  {
+    "id": "market_spot_3",
+    "placeId": "market",
+    "normalText": "온갖 잡동사니를 늘어놓은 만물상 좌판이다. 좌판 뒤에 앉아 있던 할아버지가 나를 쓱 보더니 말을 건다. \"산에 갈 거면 든든한 장비 하나쯤은 챙겨 가야 할 거여. 저 위 숲속은 맨눈으로는 아무것도 안 보이거든.\"",
+    "choices": [
+      {
+        "id": "market_get_telescope",
+        "text": "할아버지가 내미는 망원경을 받는다",
+        "isTrap": false,
+        "requires": {
+          "type": "notItem",
+          "itemId": "telescope"
+        },
+        "effects": [
           {
             "type": "addItem",
             "itemId": "telescope"
           }
         ],
-        "nextSceneId": "market_arrival"
+        "nextSceneId": "market_spot_3",
+        "resultText": "\"돈은 됐어. 여행 잘하고 가.\" 할아버지가 낡았지만 렌즈만은 반짝이는 망원경을 손에 쥐여 주었다."
       },
       {
+        "id": "market_spot_3_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "market_walk"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_3.png"
+  },
+  {
+    "id": "market_spot_4",
+    "placeId": "market",
+    "normalText": "여행객을 위한 차들이 줄지어 주차되어 있다. 차가 있으면 이동이 훨씬 편해질 것 같다.",
+    "choices": [
+      {
         "id": "market_buy_car_rental",
-        "text": "렌터카를 산다 (포도알 5)",
+        "text": "렌터카를 빌린다 (포도알 10)",
         "isTrap": false,
         "requires": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "grapesGte",
-              "amount": 5
-            },
-            {
-              "type": "notItem",
-              "itemId": "car_rental"
-            }
-          ]
+          "type": "notItem",
+          "itemId": "car_rental"
         },
         "effects": [
           {
             "type": "spendGrapes",
-            "amount": 5
+            "amount": 10
           },
           {
             "type": "addItem",
             "itemId": "car_rental"
           }
         ],
-        "nextSceneId": "market_arrival"
+        "nextSceneId": "market_spot_4",
+        "needs": {
+          "type": "grapesGte",
+          "amount": 10
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
       },
+      {
+        "id": "market_spot_4_back",
+        "text": "다른 곳을 둘러본다",
+        "isTrap": false,
+        "nextSceneId": "market_walk"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_4.png"
+  },
+  {
+    "id": "market_spot_5",
+    "placeId": "market",
+    "normalText": "굵은 소금, 붉은 팥 등 요리에 필요한 온갖 조미료와 곡물들이 포대자루에 수북하게 담겨 있다.",
+    "choices": [
       {
         "id": "market_buy_salt",
         "text": "소금을 산다 (포도알 2)",
         "isTrap": false,
         "requires": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "grapesGte",
-              "amount": 2
-            },
-            {
-              "type": "notItem",
-              "itemId": "salt"
-            }
-          ]
+          "type": "notItem",
+          "itemId": "salt"
         },
         "effects": [
           {
@@ -375,24 +775,20 @@
             "itemId": "salt"
           }
         ],
-        "nextSceneId": "market_arrival"
+        "nextSceneId": "market_spot_5",
+        "needs": {
+          "type": "grapesGte",
+          "amount": 2
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
       },
       {
         "id": "market_buy_red_bean",
         "text": "팥을 산다 (포도알 2)",
         "isTrap": false,
         "requires": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "grapesGte",
-              "amount": 2
-            },
-            {
-              "type": "notItem",
-              "itemId": "red_bean"
-            }
-          ]
+          "type": "notItem",
+          "itemId": "red_bean"
         },
         "effects": [
           {
@@ -404,158 +800,27 @@
             "itemId": "red_bean"
           }
         ],
-        "nextSceneId": "market_arrival"
-      }
-    ],
-    "snakeText": "[TODO] 시장 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "market_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "market_arrival"
+        "nextSceneId": "market_spot_5",
+        "needs": {
+          "type": "grapesGte",
+          "amount": 2
+        },
+        "needsText": "포도알이 모자란다. 와이너리에 가면 포도알을 얻을 수 있다."
       },
-      {
-        "id": "market_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_market",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "market_arrival"
-      }
-    ]
-  },
-  {
-    "id": "market_walk",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 주변을 걷는다. 어디로 가 볼까?",
-    "choices": [
-      {
-        "id": "market_walk_to_1",
-        "text": "[TODO] 시장 장소 1",
-        "isTrap": false,
-        "nextSceneId": "market_spot_1"
-      },
-      {
-        "id": "market_walk_to_2",
-        "text": "[TODO] 시장 장소 2",
-        "isTrap": false,
-        "nextSceneId": "market_spot_2"
-      },
-      {
-        "id": "market_walk_to_3",
-        "text": "[TODO] 시장 장소 3",
-        "isTrap": false,
-        "nextSceneId": "market_spot_3"
-      },
-      {
-        "id": "market_walk_to_4",
-        "text": "[TODO] 시장 장소 4",
-        "isTrap": false,
-        "nextSceneId": "market_spot_4"
-      },
-      {
-        "id": "market_walk_to_5",
-        "text": "[TODO] 시장 장소 5",
-        "isTrap": false,
-        "nextSceneId": "market_spot_5"
-      },
-      {
-        "id": "market_walk_to_6",
-        "text": "[TODO] 시장 장소 6",
-        "isTrap": false,
-        "nextSceneId": "market_spot_6"
-      },
-      {
-        "id": "market_walk_stop",
-        "text": "그만 돌아다닌다",
-        "isTrap": false,
-        "nextSceneId": "market_arrival"
-      }
-    ]
-  },
-  {
-    "id": "market_spot_1",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 1 본문",
-    "choices": [
-      {
-        "id": "market_spot_1_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "market_walk"
-      }
-    ]
-  },
-  {
-    "id": "market_spot_2",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 2 본문",
-    "choices": [
-      {
-        "id": "market_spot_2_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "market_walk"
-      }
-    ]
-  },
-  {
-    "id": "market_spot_3",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 3 본문",
-    "choices": [
-      {
-        "id": "market_spot_3_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "market_walk"
-      }
-    ]
-  },
-  {
-    "id": "market_spot_4",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 4 본문",
-    "choices": [
-      {
-        "id": "market_spot_4_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "market_walk"
-      }
-    ]
-  },
-  {
-    "id": "market_spot_5",
-    "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 5 본문",
-    "choices": [
       {
         "id": "market_spot_5_back",
         "text": "다른 곳을 둘러본다",
         "isTrap": false,
         "nextSceneId": "market_walk"
       }
-    ]
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_5.png"
   },
   {
     "id": "market_spot_6",
     "placeId": "market",
-    "isEnding": false,
-    "normalText": "[TODO] 시장 장소 6 본문",
+    "normalText": "제철을 맞은 탐스러운 영천 포도가 상자 가득 쌓여 기분 좋은 달콤한 향을 풍긴다.",
     "choices": [
       {
         "id": "market_spot_6_back",
@@ -563,395 +828,164 @@
         "isTrap": false,
         "nextSceneId": "market_walk"
       }
-    ]
+    ],
+    "isEnding": false,
+    "background": "assets/bg/market_spot_6.png"
   },
   {
-    "id": "cityhall_arrival",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 도착 본문 (백사 미등장)",
+    "id": "chwihari_first_visit",
+    "placeId": "chwihari",
+    "normalText": "'무엇이든 취하는 곳', 취하리 청년마을이다. 청년과 청년, 지역과 청년을 이어 주는 영천의 청년마을이라고 한다. 감각적인 인테리어와 아기자기한 소품들을 구경하는데, 공용 공간에서 마침 청년들이 모임을 하고 있었다. 기웃거리는 나를 보더니 \"여행 오셨어요? 이리 와서 같이 얘기해요!\" 하며 자리를 내준다. 얼떨결에 끼어 앉아 영천 이야기, 여행 이야기를 한참 나누었다.",
+    "triggerCondition": {
+      "type": "timeAfter",
+      "minutes": 0
+    },
     "choices": [
       {
-        "id": "cityhall_sleep",
-        "text": "하룻밤 묵는다",
+        "id": "chwihari_first_join",
+        "text": "인사를 나누고 마을을 둘러본다",
         "isTrap": false,
+        "nextSceneId": "chwihari_arrival",
+        "resultText": "처음 만난 사이인데도 금세 마음이 편해졌다. 이곳에서라면 푹 쉴 수 있을 것 같다."
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "chwihari_arrival",
+    "placeId": "chwihari",
+    "normalText": "'무엇이든 취하는 곳', 취하리 청년마을이다. 감각적인 인테리어와 아기자기한 소품들 사이로, 오늘도 공용 공간 한쪽에서는 청년들의 모임이 한창이다. 나를 알아본 사람들이 반갑게 손을 흔들어 준다. 공용 공간 한편에는 여행객들이 자유롭게 글을 남길 수 있는 커다란 방명록이 놓여 있다. 분위기가 무척 아늑해서 이곳에서 푹 쉴 수 있을 것 같다.",
+    "snakeText": "활기차야 할 취하리 청년마을이 오늘따라 이상하게 썰렁하고 조용하다. 공용 라운지 구석에 처음 보는 창백한 안색의 남자가 앉아 있다. 규모가 작아 다들 서로 친한 마을인데, 아무도 저 남자와는 인사를 나누지 않는다. 남자가 서서히 고개를 돌려 나를 보더니, 혀를 길게 빼어 입술을 핥으며 이리 오라는 손짓을 한다.",
+    "choices": [
+      {
+        "id": "chwihari_goods",
+        "text": "공용공간을 둘러보며 청년마을의 크래프트 사이더 브랜드, 제시&셀린을 둘러본다.",
+        "isTrap": false,
+        "resultText": "영화 '비포 선라이즈'의 두 주인공 이야기에서 영감을 받아 만든 취하리의 양조 브랜드 '제시&셀린'을 천천히 둘러보았다. 크래프트 사이더 병들이 진열대에 가지런히 놓여 있다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 20
+          }
+        ],
+        "nextSceneId": "chwihari_arrival",
+        "oncePerDay": true
+      },
+      {
+        "id": "chwihari_guestbook_open",
+        "text": "책상에 놓인 방명록을 펼쳐 다른 사람들의 메모를 읽어본다",
+        "isTrap": false,
+        "resultText": "여행객들의 다양한 사연이 적힌 두꺼운 방명록을 천천히 넘겨본다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "chwihari_guestbook"
+      },
+      {
+        "id": "chwihari_sleep",
+        "text": "포근한 숙소 방으로 들어가 짐을 풀고 휴식을 취한다 (숙박)",
+        "isTrap": false,
+        "resultText": "깨끗하게 정돈된 침구에 누우니 여행의 피로가 사르르 녹아내린다.",
         "effects": [
           {
             "type": "nextDay"
           }
         ],
-        "nextSceneId": "cityhall_arrival"
-      },
-      {
-        "id": "cityhall_walk_start",
-        "text": "돌아다닌다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_final",
-        "text": "[TODO] 칠석 밤이 온다 — 최종 국면으로",
-        "isTrap": false,
-        "requires": {
-          "type": "dayEquals",
-          "day": 3
-        },
-        "effects": [
-          {
-            "type": "finish"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cityhall_walk",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 주변을 걷는다. 어디로 가 볼까?",
-    "choices": [
-      {
-        "id": "cityhall_walk_to_1",
-        "text": "[TODO] 시청 장소 1 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_1",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_to_2",
-        "text": "[TODO] 시청 장소 2 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_2",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_to_3",
-        "text": "[TODO] 시청 장소 3 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_3",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_to_4",
-        "text": "[TODO] 시청 장소 4 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_4",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_to_5",
-        "text": "[TODO] 시청 장소 5 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_5",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_to_6",
-        "text": "[TODO] 시청 장소 6 (입장 포도알 1)",
-        "isTrap": false,
-        "nextSceneId": "cityhall_spot_6",
-        "requires": {
-          "type": "grapesGte",
-          "amount": 1
-        },
-        "effects": [
-          {
-            "type": "spendGrapes",
-            "amount": 1
-          }
-        ]
-      },
-      {
-        "id": "cityhall_walk_stop",
-        "text": "그만 돌아다닌다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_arrival"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_1",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 장소 1 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_1_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
+        "nextSceneId": "chwihari_arrival"
       }
     ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 1 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
     "snakeChoices": [
       {
-        "id": "cityhall_spot_1_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
+        "id": "chwihari_snake_use",
+        "text": "마을 주민인 줄 알고 다가가서 인사를 건넨다",
         "isTrap": true,
-        "nextSceneId": "cityhall_walk"
+        "resultText": "남자의 차가운 손이 내 손목을 덥석 잡는 순간, 눈앞이 새까매지며 지독한 물비린내가 코를 찔렀다. 비명을 지르며 바닥에 주저앉았을 때 남자는 허공으로 증발해버렸다.",
+        "nextSceneId": "chwihari_arrival"
       },
       {
-        "id": "cityhall_spot_1_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
+        "id": "chwihari_snake_notice",
+        "text": "본능적인 오싹함에 모른 척 뒷걸음질 쳐 밖으로 나온다",
         "isTrap": false,
+        "resultText": "등 뒤에서 '쉭' 하는 스산한 쇳소리가 들려왔지만 절대 뒤돌아보지 않고 건물 밖으로 도망쳤다.",
         "effects": [
           {
             "type": "setFlag",
-            "key": "noticed_snake_cityhall",
+            "key": "noticed_snake_chwihari",
             "value": true,
             "overlay": "단서를 알아챘다"
           }
         ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_2",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 장소 2 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_2_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
+        "nextSceneId": "chwihari_arrival"
       }
     ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 2 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
+    "isEnding": false
+  },
+  {
+    "id": "chwihari_guestbook",
+    "placeId": "chwihari",
+    "normalText": "방명록에는 여행객들이 남긴 메모지가 빼곡하게 붙어 있다. 나도 한번 메모를 남겨볼까?",
+    "choices": [
       {
-        "id": "cityhall_spot_2_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_spot_2_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
+        "id": "chwihari_guestbook_write",
+        "text": "돌아가기",
         "isTrap": false,
         "effects": [
           {
             "type": "setFlag",
-            "key": "noticed_snake_cityhall",
+            "key": "know_snake_skin_bohyeonsan",
             "value": true,
-            "overlay": "단서를 알아챘다"
+            "overlay": "알게 된 것: 보현산 쪽에 거대한 뱀이 있을지도 모른다"
           }
         ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_3",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 장소 3 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_3_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
+        "nextSceneId": "chwihari_arrival"
       }
     ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 3 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "cityhall_spot_3_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_spot_3_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_cityhall",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_4",
-    "placeId": "cityhall",
+    "widget": "guestbook",
     "isEnding": false,
-    "normalText": "[TODO] 시청 장소 4 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_4_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
-      }
-    ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 4 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "cityhall_spot_4_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_spot_4_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_cityhall",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_5",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 장소 5 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_5_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
-      }
-    ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 5 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "cityhall_spot_5_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_spot_5_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_cityhall",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
-  },
-  {
-    "id": "cityhall_spot_6",
-    "placeId": "cityhall",
-    "isEnding": false,
-    "normalText": "[TODO] 시청 장소 6 본문",
-    "choices": [
-      {
-        "id": "cityhall_spot_6_back",
-        "text": "다른 곳을 둘러본다",
-        "isTrap": false,
-        "nextSceneId": "cityhall_walk"
-      }
-    ],
-    "snakeCanAppear": true,
-    "snakeText": "[TODO] 시청 장소 6 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
-      {
-        "id": "cityhall_spot_6_snake_use",
-        "text": "[TODO] 이곳을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "cityhall_walk"
-      },
-      {
-        "id": "cityhall_spot_6_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 나간다",
-        "isTrap": false,
-        "effects": [
-          {
-            "type": "setFlag",
-            "key": "noticed_snake_cityhall",
-            "value": true,
-            "overlay": "단서를 알아챘다"
-          }
-        ],
-        "nextSceneId": "cityhall_walk"
-      }
-    ]
+    "background": "assets/bg/chwihari_guestbook.png"
   },
   {
     "id": "hanui_arrival",
     "placeId": "hanui",
-    "isEnding": false,
-    "normalText": "[TODO] 한의마을 도착 본문 (백사 미등장)",
+    "normalText": "은은한 한약재 달이는 냄새가 코끝을 스치는 한의마을이다. 아름다운 한옥들이 옹기종기 모여 있고, 길가에 심어진 약초들이 마음을 편안하게 해 준다. 건강한 기운이 몸속 깊이 스며드는 기분이다. 이곳의 쾌적한 한옥 숙소에서 하룻밤 묵어가는 것도 훌륭한 선택이 될 것 같다.",
+    "snakeText": "은은한 한약재 냄새가 풍기는 한의마을에 도착했다. 마침 길을 걷다 무료 진맥을 봐준다는 나이 든 한의사를 마주쳤다. 그가 내 손목을 짚고 눈을 감더니 고개를 갸웃거린다. \"기이하군. 맥이 뛰질 않아. 체온은 얼음장처럼 차갑고, 피가 차가운 변온 동물의 체질을 타고났어. 햇빛을 쬐지 않으면 얼어 죽을 상이야.\"",
     "choices": [
       {
-        "id": "hanui_sleep",
-        "text": "여기서 하룻밤 묵는다",
+        "id": "hanui_constitution",
+        "text": "체험관에서 사상체질 성격 테스트를 해 본다",
         "isTrap": false,
+        "resultText": "체험관 직원이 웃으며 종이 한 장을 내밀었다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "hanui_constitution_result",
+        "oncePerDay": true
+      },
+      {
+        "id": "hanui_museum",
+        "text": "한약재 전시관을 여유롭게 관람하며 산책한다",
+        "isTrap": false,
+        "resultText": "영천에서 나는 다양한 한약재의 효능을 읽어보며 지식을 쌓았다. 건강해지는 기분이다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "hanui_arrival",
+        "oncePerDay": true
+      },
+      {
+        "id": "hanui_sleep",
+        "text": "한옥으로 지어진 숙소 객실로 들어가 체크인한다 (숙박)",
+        "isTrap": false,
+        "resultText": "뜨끈한 온돌방에 누우니 뭉쳤던 근육이 사르르 풀리며 잠이 쏟아진다.",
         "effects": [
           {
             "type": "nextDay"
@@ -960,18 +994,19 @@
         "nextSceneId": "hanui_arrival"
       }
     ],
-    "snakeText": "[TODO] 한의마을 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
     "snakeChoices": [
       {
         "id": "hanui_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
+        "text": "처음 듣는 체질이라 놀라며 어떻게 해야 하는지 처방을 묻는다",
         "isTrap": true,
+        "resultText": "\"내 피를 조금 섞은 탕약을 마시면 돼.\" 한의사가 기괴하게 웃으며 입을 벌리자 뾰족한 송곳니가 번뜩였다. 소름 끼치는 한기와 함께 눈앞이 새까맣게 점멸했다.",
         "nextSceneId": "hanui_arrival"
       },
       {
         "id": "hanui_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
+        "text": "말도 안 되는 엉터리 진단이라 생각하고 손을 확 빼버린다",
         "isTrap": false,
+        "resultText": "불쾌감을 애써 감추며 자리를 피했다. 뒤에서 \"햇빛 아래를 조심해...\"라는 스산한 속삭임이 들렸지만 모른 척했다.",
         "effects": [
           {
             "type": "setFlag",
@@ -982,82 +1017,375 @@
         ],
         "nextSceneId": "hanui_arrival"
       }
-    ]
+    ],
+    "isEnding": false
   },
   {
-    "id": "bridge_arrival",
-    "placeId": "bridge",
-    "isEnding": false,
-    "normalText": "[TODO] 출렁다리 도착 본문 (백사 미등장)",
-    "choices": [],
-    "snakeText": "[TODO] 출렁다리 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
+    "id": "hanui_constitution_result",
+    "placeId": "hanui",
+    "normalText": "\"정식 진단은 아니고, 재미로 해 보는 사상체질 성격 테스트예요. 나와 가장 비슷한 성격을 하나 골라 보세요.\"",
+    "choices": [
       {
-        "id": "bridge_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "bridge_arrival"
+        "id": "hanui_type_taeyang",
+        "text": "창의력이 많고, 고집이 많은 편이다",
+        "isTrap": false,
+        "nextSceneId": "hanui_constitution_done",
+        "resultText": "결과는 태양인! 창의력이 넘치고 고집이 센 성격이라고 한다."
       },
       {
-        "id": "bridge_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
+        "id": "hanui_type_soyang",
+        "text": "화가 쉽게 나는 편이지만 발랄하다",
         "isTrap": false,
+        "nextSceneId": "hanui_constitution_done",
+        "resultText": "결과는 소양인! 화가 쉽게 나는 편이지만 그만큼 발랄하고 밝은 성격이라고 한다."
+      },
+      {
+        "id": "hanui_type_taeeum",
+        "text": "뭐든 좋아! 성실한 편이다",
+        "isTrap": false,
+        "nextSceneId": "hanui_constitution_done",
+        "resultText": "결과는 태음인! 뭐든 좋다고 넘기는 너그러움에 성실함까지 갖춘 성격이라고 한다."
+      },
+      {
+        "id": "hanui_type_soeum",
+        "text": "손재주가 있고 부끄러움이 많은 편이다",
+        "isTrap": false,
+        "nextSceneId": "hanui_constitution_done",
+        "resultText": "결과는 소음인! 손재주가 좋고 부끄러움이 많은 성격이라고 한다."
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/hanui_constitution.png"
+  },
+  {
+    "id": "hanui_constitution_done",
+    "placeId": "hanui",
+    "normalText": "결과지를 받아 들었다. 공식 진단이 아니라 재미로 해 보는 테스트라지만, 은근히 맞는 것 같아 웃음이 난다.",
+    "choices": [
+      {
+        "id": "hanui_constitution_back",
+        "text": "돌아가기",
+        "isTrap": false,
+        "nextSceneId": "hanui_arrival"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/hanui_constitution.png"
+  },
+  {
+    "id": "eunhaesa_arrival",
+    "placeId": "eunhaesa",
+    "normalText": "팔공산 자락에 자리 잡은 고즈넉한 사찰, 은해사다. 은은하게 울려 퍼지는 풍경 소리와 맑은 산공기가 세속의 번뇌를 씻어주는 듯하다. 이곳에서는 템플스테이를 통해 하룻밤 머물며 사찰의 고요한 정취를 온전히 느낄 수 있다.",
+    "snakeText": "은해사 경내에 들어서자 볕이 따스한 한낮인데도 서늘한 산바람이 훅 끼친다. 마당을 쓸고 있던 앳된 비구니 스님이 다가와 합장하며 인사한다. 그런데 옅은 미소를 짓는 스님의 입술 사이로 끝이 두 갈래로 갈라진 붉은 혀가 길게 날름거리는 것이 보인다. 주변의 공기가 순식간에 얼어붙는 것 같다.",
+    "choices": [
+      {
+        "id": "eunhaesa_sleep",
+        "text": "템플스테이를 신청하고 배정받은 방에 짐을 푼다 (숙박)",
+        "isTrap": false,
+        "resultText": "정갈하게 정돈된 사찰의 방에 들어서니 마음이 맑아진다. 오늘 밤은 푹 쉴 수 있을 것 같다.",
+        "effects": [
+          {
+            "type": "nextDay",
+            "wakeMinutes": 300,
+            "wakePlaceId": "eunhaesa"
+          }
+        ],
+        "nextSceneId": "eunhaesa_dawn_prayer"
+      },
+      {
+        "id": "eunhaesa_walk",
+        "text": "금포정 소나무 숲길을 따라 극락보전까지 천천히 걸어 본다",
+        "isTrap": false,
+        "resultText": "1714년부터 심었다는 소나무들이 늘어선 금포정 숲길을 지나 극락보전 앞에 섰다. 천 년이 넘는 역사를 간직한 사찰의 아름다움에 넋을 잃고 감탄했다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "eunhaesa_arrival",
+        "oncePerDay": true,
+        "background": "assets/bg/eunhaesa_walk.png"
+      },
+      {
+        "id": "eunhaesa_old_story",
+        "text": "마루에 앉아 쉬고 계신 노보살님께 말을 걸어 본다",
+        "isTrap": false,
+        "resultText": "노보살님이 먼 산자락을 가리키며 말씀하셨다. \"저 보현산 중턱에 옛날엔 보현사라는 큰 절이 있었다오. 그런데 어느 해부터 칠석날 밤만 되면 스님이 한 분씩 감쪽같이 사라졌다지 뭐요. 결국 절을 버리고 옮겨 지은 게 지금의 봉림사라오. 그 뒷이야기는 봉림사 노스님이나 아실 게요.\"",
         "effects": [
           {
             "type": "setFlag",
-            "key": "noticed_snake_bridge",
+            "key": "know_bohyeonsa_legend",
+            "value": true,
+            "overlay": "알게 된 것: 옛 보현사에서 칠석마다 스님이 사라져 봉림사로 절을 옮겼다"
+          },
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "eunhaesa_arrival",
+        "oncePerDay": true
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "eunhaesa_snake_use",
+        "text": "스님에게 마주 합장하며 사찰 안내를 부탁한다",
+        "isTrap": true,
+        "resultText": "스님이 고개를 드는 순간 눈동자가 노랗게 번뜩였다. 목이 졸리는 듯한 끔찍한 고통과 함께 눈앞이 새까맣게 점멸했다.",
+        "nextSceneId": "eunhaesa_arrival"
+      },
+      {
+        "id": "eunhaesa_snake_notice",
+        "text": "기괴한 모습에 기겁하며 서둘러 불당 쪽으로 뒷걸음질 친다",
+        "isTrap": false,
+        "resultText": "부처님이 모셔진 극락보전 쪽으로 몸을 피하자, 스님은 기분 나쁜 '쉭' 소리를 남기고 안개처럼 흩어졌다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_eunhaesa",
             "value": true,
             "overlay": "단서를 알아챘다"
           }
         ],
-        "nextSceneId": "bridge_arrival"
+        "nextSceneId": "eunhaesa_arrival"
       }
-    ]
+    ],
+    "isEnding": false
   },
   {
-    "id": "zipline_arrival",
-    "placeId": "zipline",
-    "isEnding": false,
-    "normalText": "[TODO] 짚라인 도착 본문 (백사 미등장)",
-    "choices": [],
-    "snakeText": "[TODO] 짚라인 도착 본문 (백사 등장 — 텍스트에 단서를 박아둘 것)",
-    "snakeChoices": [
+    "id": "eunhaesa_dawn_prayer",
+    "placeId": "eunhaesa",
+    "normalText": "맑고 청아한 도량석 목탁 소리에 번쩍 눈이 뜨였다. 시계를 보니 새벽 5시다. 창밖은 아직 어둑어둑하지만, 고요한 산사를 깨우는 소리에 묘한 경건함이 느껴진다. 지금 일어나면 극락보전에서 열리는 새벽 예불에 참석할 수 있다.",
+    "choices": [
       {
-        "id": "zipline_snake_use",
-        "text": "[TODO] 그 사람의 시설/제안을 이용한다",
-        "isTrap": true,
-        "nextSceneId": "zipline_arrival"
-      },
-      {
-        "id": "zipline_snake_notice",
-        "text": "[TODO] 뭔가 이상하다… 거리를 둔다",
+        "id": "dawn_prayer_join",
+        "text": "졸린 눈을 비비고 일어나 극락보전 새벽 예불에 참석한다",
         "isTrap": false,
+        "resultText": "장엄한 예불 소리에 마음이 숙연해진다. 곁에 있던 노스님이 \"아침 일찍 봉림사에 가면 귀한 이야기를 들을 수 있을 거요.\"라고 귀띔해 주셨다.",
         "effects": [
           {
             "type": "setFlag",
-            "key": "noticed_snake_zipline",
+            "key": "attended_dawn_prayer",
+            "value": true
+          },
+          {
+            "type": "setFlag",
+            "key": "know_go_bonglimsa_early",
+            "value": true,
+            "overlay": "알게 된 것: 09:00 전에 봉림사에 가봐야겠다"
+          },
+          {
+            "type": "advanceTime",
+            "minutes": 60
+          }
+        ],
+        "nextSceneId": "eunhaesa_arrival"
+      },
+      {
+        "id": "dawn_prayer_skip",
+        "text": "너무 피곤해서 이불을 덮어쓰고 09:00까지 푹 잔다",
+        "isTrap": false,
+        "resultText": "눈을 뜨니 이미 해가 중천이다. 아쉽지만 예불은 놓쳤다. 짐을 챙겨 하루를 시작하자.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 240
+          }
+        ],
+        "nextSceneId": "eunhaesa_arrival"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/eunhaesa_dawn_prayer.png"
+  },
+  {
+    "id": "bohyeonsan_arrival",
+    "placeId": "bohyeonsan",
+    "normalText": "보현산 천문과학관 앞 광장이다. 탁 트인 시야와 맑고 서늘한 산공기 덕분에 마음까지 상쾌해진다. 밤이 되면 영천에서 가장 아름다운 쏟아지는 별빛을 볼 수 있는 관측 명소이기도 하다. 천문과학관은 오후 2시부터 밤 10시까지 문을 연다. 산자락 너머로 깊은 숲이 끝없이 펼쳐져 있다.",
+    "snakeText": "보현산 광장에 도착해 숨을 고르는데, 옆 벤치에 앉아있던 등산객 차림의 남자가 다가온다. \"학생, 산에 오르니 출출하네. 혹시 가방에 남는 '산 채로 삼킨 쥐'나 '덜 썩은 두꺼비' 같은 간식거리 좀 있으면 나눠주겠어?\" 그의 입 주위가 온통 붉은 얼룩으로 칠갑이 되어 있다.",
+    "choices": [
+      {
+        "id": "bohyeonsan_spot",
+        "text": "밤하늘을 관측하기 좋은 명당자리를 미리 물색해 둔다",
+        "isTrap": false,
+        "resultText": "시야가 탁 트여 별이 잘 보일 만한 벤치를 찾아두었다. 밤이 기다려진다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bohyeonsan_arrival",
+        "oncePerDay": true
+      },
+      {
+        "id": "bohyeonsan_lookdown",
+        "text": "산 아래로 펼쳐진 깊은 숲속 풍경을 가만히 내려다본다",
+        "isTrap": false,
+        "resultText": "울창한 나무들이 바다처럼 펼쳐진 모습에 압도당하는 기분이다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bohyeonsan_forest",
+        "oncePerDay": true
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "bohyeonsan_snake_use",
+        "text": "짓궂은 농담인 줄 알고 내 가방에 있던 초코바를 꺼내어 건넨다",
+        "isTrap": true,
+        "resultText": "초코바를 내미는 순간, 남자의 턱이 기형적으로 뱀처럼 쩍 벌어지며 내 팔까지 집어삼킬 듯 덤벼들었다! 비명을 지르며 뒤로 자빠지자 남자는 '쉭쉭'거리는 웃음소리를 남기고 안개처럼 사라졌다.",
+        "nextSceneId": "bohyeonsan_arrival"
+      },
+      {
+        "id": "bohyeonsan_snake_notice",
+        "text": "정상적인 사람이 아니라고 확신하고 대답 없이 뒷걸음질 친다",
+        "isTrap": false,
+        "resultText": "오싹한 시선을 뒤로한 채 서둘러 사람이 많은 과학관 쪽으로 몸을 피했다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_bohyeonsan",
             "value": true,
             "overlay": "단서를 알아챘다"
           }
         ],
-        "nextSceneId": "zipline_arrival"
+        "nextSceneId": "bohyeonsan_arrival"
       }
-    ]
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "bohyeonsan_forest",
+    "placeId": "bohyeonsan",
+    "normalText": "산 아래를 굽어보니 저 깊은 숲속 어딘가에 알려지지 않은 비밀스러운 장소가 숨겨져 있을 것만 같은 예감이 든다. 하지만 맨눈으로는 초록색 나무들만 빽빽하게 보일 뿐이다. 성능 좋은 망원경이 있다면 자세히 살펴볼 수 있을 텐데.",
+    "choices": [
+      {
+        "id": "bohyeonsan_forest_back",
+        "text": "아쉬움을 뒤로하고 다시 광장 쪽으로 돌아선다",
+        "isTrap": false,
+        "resultText": "혹시라도 나중에 망원경을 구하게 되면 다시 풍경을 살펴봐야겠다고 다짐했다.",
+        "nextSceneId": "bohyeonsan_arrival"
+      }
+    ],
+    "isEnding": false,
+    "background": "assets/bg/bohyeonsan_forest.png"
+  },
+  {
+    "id": "bonglimsa_arrival",
+    "placeId": "bonglimsa",
+    "normalText": "산 중턱에 아슬아슬하게 자리 잡은 작은 사찰, 봉림사다. 발아래로 구름이 깔린 절경이 펼쳐진다. 인적이 드물어 스님들의 염불 소리와 산새 소리만이 고요하게 경내를 채우고 있다. 왠지 모를 신비로운 기운이 감도는 곳이다.",
+    "snakeText": "고요한 봉림사 마당에 도착했다. 작업복을 입은 절의 일꾼이 빗자루로 마당을 쓸고 있는데, 걷는 폼이 기묘하다. 다리를 굽히지 않고 마치 S자 모양으로 흙바닥을 미끄러지듯 이동한다. 게다가 옷소매 사이로 드러난 피부가 마른 낙엽처럼 바스락거리는 소리를 내며 벗겨지고 있어 오싹하다.",
+    "choices": [
+      {
+        "id": "bonglimsa_walk",
+        "text": "대웅전 주변을 조용히 거닐며 사찰을 구경한다",
+        "isTrap": false,
+        "resultText": "단청의 색이 바랜 오래된 불당을 보며 세월의 흔적을 느꼈다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 20
+          }
+        ],
+        "nextSceneId": "bonglimsa_arrival",
+        "oncePerDay": true
+      },
+      {
+        "id": "bonglimsa_overhear",
+        "text": "불당 뒤편에서 두 스님이 나누는 대화를 조심스레 엿듣는다",
+        "isTrap": false,
+        "resultText": "발소리를 죽이고 다가가 스님들의 은밀한 대화에 귀를 기울였다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bonglimsa_overhear_talk",
+        "oncePerDay": true
+      },
+      {
+        "id": "bonglimsa_lookout",
+        "text": "마당 끝에 서서 산 중턱의 기암괴석들을 멀리까지 살펴본다",
+        "isTrap": false,
+        "resultText": "저 멀리 바위산 중턱에 묘하게 검고 깊은 틈이 보이는데, 맨눈으로는 잘 보이지 않는다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bonglimsa_arrival",
+        "oncePerDay": true,
+        "background": "assets/bg/bonglimsa_lookout.png"
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "bonglimsa_snake_use",
+        "text": "일꾼에게 다가가 빗자루질을 도와주겠다고 말을 건다",
+        "isTrap": true,
+        "resultText": "일꾼이 고개를 획 돌리자 갈라진 입에서 독한 안개가 뿜어져 나왔다. 숨이 턱 막히고 피부가 타들어 가는 고통에 비명을 질렀다. 눈을 떴을 땐 아무도 없었다.",
+        "nextSceneId": "bonglimsa_arrival"
+      },
+      {
+        "id": "bonglimsa_snake_notice",
+        "text": "인간이 아님을 직감하고 불당 문 뒤로 재빨리 숨는다",
+        "isTrap": false,
+        "resultText": "숨죽인 채 밖을 살피자, 일꾼은 바닥에 질척한 자국만 남긴 채 어느새 흔적도 없이 사라졌다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_bonglimsa",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "bonglimsa_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "bonglimsa_overhear_talk",
+    "placeId": "bonglimsa",
+    "normalText": "\"...요즘 들어 산 중턱 지네 동굴 근처에서 뱀 허물이 자주 발견된다지?\" \"쉿, 목소리 낮추게. 몇백 년 만에 하늘에 오를 때가 다가오니, 백사가 그 동굴을 은신처로 삼은 게 틀림없어. 절대 그 근처엔 가면 안 되네.\"",
+    "choices": [
+      {
+        "id": "bonglimsa_overhear_leave",
+        "text": "놀란 가슴을 쓸어내리며 조용히 자리를 뜬다",
+        "isTrap": false,
+        "resultText": "산 중턱 어딘가에 백사가 숨어있는 지네 동굴이 있다는 사실을 알아냈다!",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "overheard_monk_story",
+            "value": true,
+            "overlay": "알게 된 것: 백사가 지네 동굴에 숨어있다"
+          }
+        ],
+        "nextSceneId": "bonglimsa_arrival"
+      }
+    ],
+    "isEnding": false
   },
   {
     "id": "bonglimsa_early_event",
     "placeId": "bonglimsa",
-    "isEnding": false,
-    "triggerCondition": {
-      "type": "timeBefore",
-      "minutes": 540
-    },
-    "normalText": "[TODO] 아직 해도 다 뜨지 않은 봉림사. 스님들이 아침 일을 준비하고 있다.",
+    "normalText": "아직 동이 덜 터 어스름한 새벽의 봉림사. 스님들이 바쁘게 아침 공양과 도량 청소를 준비하고 계신다. 일손이 부족해 보이는데, 조용히 다가가 도움을 드리면 어떨까 싶다.",
     "choices": [
       {
         "id": "bonglimsa_early_help",
-        "text": "일을 돕겠다고 나선다",
+        "text": "소매를 걷어붙이고 스님들의 아침 청소를 돕는다 (90분)",
         "isTrap": false,
+        "resultText": "비질을 하고 불당을 닦으며 정성껏 아침 울력을 도왔다.",
         "effects": [
           {
             "type": "setFlag",
@@ -1089,51 +1417,503 @@
         ],
         "nextSceneId": "bonglimsa_arrival"
       }
-    ]
+    ],
+    "triggerCondition": {
+      "type": "timeBefore",
+      "minutes": 540
+    },
+    "isEnding": false,
+    "background": "assets/bg/bonglimsa_early_event.png"
   },
   {
     "id": "bonglimsa_monk_story",
     "placeId": "bonglimsa",
-    "isEnding": false,
-    "normalText": "[TODO] 일을 마친 스님이 차를 내주며 칠석의 백사 이야기를 들려준다.",
+    "normalText": "일을 마친 노스님이 고맙다며 따뜻한 차를 내어주셨다. \"수고가 많았소. 젊은이에게 이 절에 내려오는 이야기를 하나 해 주지. 옛날 이 절은 저 보현산 중턱에 있던 보현사였다네. 어느 해 탁발을 나갔다가 큰 병을 얻은 어린 사미승이, 살고 싶은 마음에 그만 금기를 어기고 말았지. 몸을 추스르고 절로 돌아온 날이 마침 칠월 칠석이었소. 그날 밤 천둥 번개가 산을 송두리째 뒤흔들더니, 이튿날 아침 스님 한 분이 감쪽같이 사라졌다네. 그 뒤로 해마다 칠석이면 어김없이 한 사람씩 사라졌지.\"",
+    "choices": [
+      {
+        "id": "monk_story_more",
+        "text": "\"그래서 사라진 스님들은 어떻게 되었습니까?\" 하고 여쭌다",
+        "isTrap": false,
+        "nextSceneId": "bonglimsa_monk_story_2"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "bonglimsa_monk_story_2",
+    "placeId": "bonglimsa",
+    "normalText": "노스님이 찻잔을 내려놓으셨다. \"참다못한 스님들은 칠석날 밤, 몸에 명주실을 매고 실 끝을 절에 묶어 두었소. 날이 밝아 실을 따라가 보니, 건너편 산중턱 바위굴 속에 키보다도 큰 지네가 잠들어 있었다네. 그 길로 보현사를 버리고 십여 리 떨어진 이곳에 옮겨 지은 절이 바로 봉림사요. 헌데 이 절 노스님들 사이에선 다른 이야기가 전해진다오. 그 굴에 잠들어 있던 건 지네가 아니라, 지네 행세를 하며 몸을 숨긴 오래 묵은 백사였다고. 놈은 사람을 하나씩 데려가며 하늘에 오를 날을 기다려 왔는데, 몇백 년 만에 그 기회가 다시 찾아왔다지. 그래서 이번엔 사람으로 둔갑해 여행 온 이들 곁을 맴돈다오. 하지만 영리한 개의 코만큼은 속이지 못한다고 했소. 부디 조심하시오.\"",
     "choices": [
       {
         "id": "monk_story_listen",
-        "text": "이야기를 끝까지 듣는다",
+        "text": "스님의 이야기를 깊이 새기며 찻잔을 비운다",
         "isTrap": false,
+        "resultText": "스님의 말씀을 듣고 나니 등골이 서늘해진다. 여행 내내 느꼈던 묘한 시선들이 모두 나를 노리던 백사였을지도 모른다.",
         "effects": [
           {
             "type": "setFlag",
             "key": "heard_monk_story",
-            "value": true
+            "value": true,
+            "overlay": "알게 된 것: 옛 보현사 스님들을 데려간 건 백사였다. 백사는 승천하려고 여행객을 노린다. 영리한 개의 코는 속이지 못한다"
           }
         ],
         "nextSceneId": "bonglimsa_arrival"
       }
-    ]
+    ],
+    "isEnding": false
   },
   {
-    "id": "cave_arrival",
-    "placeId": "cave",
-    "isEnding": false,
-    "normalText": "[TODO] 칠석날, 어두운 동굴 안. 강아지가 낮게 으르렁거린다.",
+    "id": "imgo_arrival",
+    "placeId": "imgo",
+    "normalText": "포은 정몽주 선생을 모신 임고서원이다. 입구의 웅장한 은행나무와 단아한 한옥 건물들이 마음을 저절로 경건하게 만든다. 삼문 앞 팻말에는 '동쪽 문으로 들어가 서쪽 문으로 나오십시오(동입서출)'라고 적혀 있다. 단정한 차림의 안내원이 관람객들을 동쪽 문으로 안내하고 있다.",
+    "snakeText": "임고서원 입구에 도착했다. 삼문 앞 팻말에는 분명 '동쪽 문으로 들어가 서쪽 문으로 나오십시오(동입서출)'라고 적혀 있다. 그런데 단정한 차림의 안내원이 보란 듯이 가운데 문으로 성큼성큼 걸어 나와 내게 다가온다. 환하게 웃는 그의 눈꺼풀이 위아래가 아닌 양옆으로 닫히며 깜빡이는 모습이 기괴하다.",
     "choices": [
       {
-        "id": "cave_fight",
-        "text": "[TODO] 강아지와 함께 백사에 맞선다",
+        "id": "imgo_tour",
+        "text": "안내원을 따라 동쪽 문으로 들어가 서원 내부를 관람한다",
+        "isTrap": false,
+        "resultText": "규칙을 지키며 서원의 고즈넉한 풍경을 둘러보니 마음이 차분해진다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "imgo_arrival",
+        "oncePerDay": true
+      },
+      {
+        "id": "imgo_booklet",
+        "text": "툇마루에 앉아 정몽주 선생의 일대기가 적힌 안내 책자를 읽는다",
+        "isTrap": false,
+        "resultText": "고려를 향한 굳은 충절, 단심가에 담긴 결연한 의지를 읽어 내려갔다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 20
+          }
+        ],
+        "nextSceneId": "imgo_calm",
+        "oncePerDay": true
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "imgo_snake_use",
+        "text": "안내원이 나온 문이 맞겠거니 생각하고 가운데 문으로 들어간다",
+        "isTrap": true,
+        "resultText": "가운데 문지방을 넘는 순간, 발목을 휘감는 축축하고 비늘 돋친 감촉에 비명을 질렀다. 안내원은 거대한 뱀의 입을 벌리며 내 머리를 향해 달려들었다!",
+        "nextSceneId": "imgo_arrival"
+      },
+      {
+        "id": "imgo_snake_notice",
+        "text": "규칙을 어기는 수상한 모습에 뒷걸음질 치며 서원을 빠져나온다",
+        "isTrap": false,
+        "resultText": "뒤에서 쉭쉭거리는 기분 나쁜 소리가 들렸지만, 재빨리 문밖으로 도망쳐 화를 면했다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_imgo",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "imgo_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "imgo_calm",
+    "placeId": "imgo",
+    "normalText": "올곧은 선비 정신이 깃든 곳이라 그런지, 그동안 영천을 여행하며 느꼈던 기묘하고 서늘한 기운이 이곳 임고서원에서는 한결 옅게 느껴진다. 잠시나마 마음을 놓을 수 있어 다행이다.",
+    "choices": [
+      {
+        "id": "imgo_calm_back",
+        "text": "책자를 접고 기지개를 켜며 일어난다",
+        "isTrap": false,
+        "resultText": "마음이 단단해진 기분이다. 남은 여행도 무사히 마칠 수 있을 것 같다.",
+        "nextSceneId": "imgo_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "bridge_arrival",
+    "placeId": "bridge",
+    "normalText": "탁 트인 호수 위를 가로지르는 아찔한 보현산댐 출렁다리 입구다. 산바람에 다리가 출렁거릴 때마다 사람들의 유쾌한 비명 소리가 들려온다. 발아래로 펼쳐진 푸른 물결과 주변을 둘러싼 산의 절경이 가슴을 뻥 뚫리게 한다.",
+    "snakeText": "어둠이 짙게 깔린 밤 8시가 넘은 시간, 인적이 완전히 끊긴 출렁다리 입구에 도착했다. 닫힌 철문 너머로 안전조끼를 입은 웬 관리인이 서 있다. 어두워서 얼굴은 잘 보이지 않지만, 그가 비정상적으로 긴 팔을 철창 사이로 뱀처럼 스르륵 밀어 넣으며 안쪽 자물쇠를 풀더니 기괴한 쇳소리로 말한다. \"늦게 왔네. 내가 특별히 반대편까지 '태워줄' 테니 얼른 들어와.\"",
+    "choices": [
+      {
+        "id": "bridge_cross",
+        "text": "출렁다리를 건넌다",
         "isTrap": false,
         "requires": {
           "type": "and",
           "conditions": [
             {
+              "type": "timeAfter",
+              "minutes": 600
+            },
+            {
+              "type": "timeBefore",
+              "minutes": 1140
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "bridge_arrival",
+        "oncePerDay": true,
+        "resultText": "흔들리는 다리를 아슬아슬하게 건너며 짜릿한 스릴을 만끽했다. 다리 한가운데서 내려다보는 풍경은 그야말로 절경이다."
+      },
+      {
+        "id": "bridge_sign",
+        "text": "안내판을 읽어본다",
+        "isTrap": false,
+        "resultText": "다리의 어마어마한 길이와 높이를 확인하니 새삼 이곳이 얼마나 대단한 곳인지 실감이 난다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bridge_sign_view",
+        "requires": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "timeAfter",
+              "minutes": 600
+            },
+            {
+              "type": "timeBefore",
+              "minutes": 1140
+            }
+          ]
+        },
+        "oncePerDay": true
+      },
+      {
+        "id": "bridge_photo",
+        "text": "기념사진을 남긴다",
+        "isTrap": false,
+        "resultText": "탁 트인 하늘과 출렁다리가 한 프레임에 들어오도록 셔터를 눌렀다. 인생 사진을 건졌다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "bridge_arrival",
+        "requires": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "timeAfter",
+              "minutes": 600
+            },
+            {
+              "type": "timeBefore",
+              "minutes": 1140
+            }
+          ]
+        },
+        "oncePerDay": true
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "bridge_snake_use",
+        "text": "특별히 문을 열어준다니 감사 인사를 하며 철문 안으로 들어간다",
+        "isTrap": true,
+        "resultText": "문지방을 넘는 순간, 관리인의 목이 기형적으로 길게 늘어나더니 거대한 뱀의 얼굴로 변해 내 목을 칭칭 감았다. 비명을 지를 틈도 없이 시야가 암전되었다.",
+        "nextSceneId": "bridge_arrival"
+      },
+      {
+        "id": "bridge_snake_notice",
+        "text": "야간 출입은 위험할 것 같다며 거절하고 황급히 자리를 떠난다",
+        "isTrap": false,
+        "resultText": "\"쯧, 아까운 먹이...\"라는 끔찍한 속삭임이 귓가에 맴돌았지만, 뒤도 돌아보지 않고 달렸다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_bridge",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "bridge_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "bridge_sign_view",
+    "placeId": "bridge",
+    "normalText": "안내판을 보니 총길이 530m로 국내에서 두 번째로 긴 출렁다리라고 적혀 있다. 하절기(3~10월)에는 오전 10시부터 오후 7시까지 건널 수 있다고 한다. 보현산댐 호수 위를 가로지르는 거대한 구조물이 새삼 경이롭게 느껴진다.",
+    "choices": [
+      {
+        "id": "bridge_sign_back",
+        "text": "안내판을 다 읽고 다시 고개를 든다",
+        "isTrap": false,
+        "resultText": "웅장한 다리를 보니 어서 빨리 건너보고 싶은 마음이 든다.",
+        "nextSceneId": "bridge_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "zipline_arrival",
+    "placeId": "zipline",
+    "normalText": "보현산 자락의 아찔한 높이에 위치한 짚라인 탑승장이다. 하늘을 가르는 사람들의 짜릿한 환호성과 와이어가 마찰하는 '웽~' 소리가 산속에 메아리친다. 저 멀리 아래로 뻗어있는 끝없는 와이어를 보니 벌써부터 심장이 두근거리고 손에 땀이 쥔다.",
+    "snakeText": "어둠이 짙게 깔린 밤 8시가 넘은 시간, 적막한 짚라인 탑승장에 도착했다. '금일 운행 종료' 팻말 옆에 웬 남자가 서 있다. 자세히 보니 그는 헬멧이나 하네스 같은 안전 장비도 없이 낭떠러지 끝에 아슬아슬하게 서 있다. 남자가 목이 기형적으로 꺾인 채 돌아보며 기괴한 쇳소리로 말한다. \"기다리고 있었어. 장비 같은 건 거추장스러우니 나랑 같이 맨몸으로 뛰어내리면 저 아래까지 한입에... 아니, 한 번에 데려다주지.\"",
+    "choices": [
+      {
+        "id": "zipline_sign",
+        "text": "짚라인 코스 길이와 특징이 적힌 안내판을 꼼꼼히 읽어본다",
+        "isTrap": false,
+        "resultText": "안전 수칙과 엄청난 속도에 대한 설명을 읽으며 긴장감을 달랬다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "zipline_sign_view",
+        "requires": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "timeAfter",
+              "minutes": 540
+            },
+            {
+              "type": "timeBefore",
+              "minutes": 1020
+            }
+          ]
+        },
+        "oncePerDay": true
+      }
+    ],
+    "snakeChoices": [
+      {
+        "id": "zipline_snake_use",
+        "text": "위험해 보이지만 특별한 야간 비행 코스일 거라 믿고 다가간다",
+        "isTrap": true,
+        "resultText": "절벽 끝에 서는 순간, 남자가 거대한 뱀으로 변해 나를 칭칭 감고 허공으로 몸을 던졌다. 끔찍한 비명은 깊은 산속 어둠으로 먹혀들어 갔다.",
+        "nextSceneId": "zipline_arrival"
+      },
+      {
+        "id": "zipline_snake_notice",
+        "text": "맨몸으로 뛰자는 미친 소리에 뒷걸음질 치며 도망친다",
+        "isTrap": false,
+        "resultText": "\"쯧, 아까운 먹이...\"라는 섬뜩한 속삭임이 등골을 서늘하게 했지만, 재빨리 탑승장 입구를 벗어났다.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "noticed_snake_zipline",
+            "value": true,
+            "overlay": "단서를 알아챘다"
+          }
+        ],
+        "nextSceneId": "zipline_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "zipline_sign_view",
+    "placeId": "zipline",
+    "normalText": "안내판을 보니 길이 1.4km, 가장 빠른 구간은 시속 100km에 이른다고 적혀 있다. 모노레일을 타고 해발 750m 출발대까지 올라간 뒤, 보현산댐 호수 위를 가로질러 출렁다리 바로 옆으로 내려가는 코스다. 상상만 해도 심장이 철렁 내려앉는 것 같지만, 그만큼 평생 잊지 못할 아찔한 추억이 될 것 같다.",
+    "choices": [
+      {
+        "id": "zipline_sign_back",
+        "text": "심호흡을 크게 한 번 하고 고개를 끄덕인다",
+        "isTrap": false,
+        "resultText": "두려움보다 기대감이 더 앞서기 시작했다.",
+        "nextSceneId": "zipline_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "cave_arrival",
+    "placeId": "cave",
+    "normalText": "강아지의 안내를 받아 찾아온, 인적이 닿지 않는 험준한 산속 깊은 곳. 전설로만 듣던 '지네 동굴' 입구다. 동굴 안쪽에서 뿜어져 나오는 지독한 물비린내와 서늘한 한기에 온몸의 털이 쭈뼛 선다. 이곳이 바로 영천을 떠돌며 사람들을 괴롭히던 거대한 백사의 은신처가 틀림없다. 강아지가 동굴 안을 향해 낮게 으르렁거린다.",
+    "choices": [
+      {
+        "id": "cave_enter",
+        "text": "강아지를 다독이며 조심스레 동굴 안쪽으로 발걸음을 옮긴다",
+        "isTrap": false,
+        "resultText": "축축한 바위벽을 짚으며 어둠 속으로 들어갔다. 심장 소리가 동굴 전체에 울리는 것 같다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          }
+        ],
+        "nextSceneId": "cave_boss"
+      },
+      {
+        "id": "cave_stele",
+        "text": "동굴 입구의 비석을 살펴본다",
+        "isTrap": false,
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 10
+          },
+          {
+            "type": "setFlag",
+            "key": "read_cave_stele",
+            "value": true,
+            "overlay": "알게 된 것: 천 년의 한을 품은 것을 조심하라"
+          }
+        ],
+        "nextSceneId": "cave_arrival",
+        "oncePerDay": true,
+        "resultText": "덩굴에 가려져 있던 오래된 비석의 먼지를 닦아냈다. 희미한 글씨로 '천 년의 한을 품은 것을 조심하라'라고 새겨져 있다.",
+        "background": "assets/bg/cave_stele.png"
+      },
+      {
+        "id": "cave_flee",
+        "text": "뿜어져 나오는 살기를 견디지 못하고 봉림사로 도망친다",
+        "isTrap": false,
+        "resultText": "다리가 풀려 주저앉을 것 같았지만, 죽을힘을 다해 산을 뛰어 내려왔다.",
+        "effects": [
+          {
+            "type": "advanceTime",
+            "minutes": 30
+          }
+        ],
+        "nextSceneId": "bonglimsa_arrival"
+      }
+    ],
+    "isEnding": false
+  },
+  {
+    "id": "cave_boss",
+    "placeId": "cave",
+    "normalText": "어둠 속에서 노랗게 번뜩이는 거대한 두 개의 눈동자가 나타났다. 집채만 한 거대한 흰 뱀, 백사다! 갈라진 혀를 날름거리며 뿜어내는 독기 어린 숨결에 숨이 턱 막힌다. 놈이 입을 쩍 벌리고 나를 집어삼키려 달려든다. 절체절명의 순간, 결단을 내려야 한다!",
+    "choices": [
+      {
+        "id": "cave_throw_salt",
+        "text": "시장에서 구한 퇴마 물품(소금, 팥)을 힘껏 집어 던진다!",
+        "isTrap": false,
+        "resultText": "\"취이익-!\" 백사의 비늘에 소금이 닿자 끔찍한 비명 소리와 함께 하얀 연기가 피어오른다.",
+        "requires": {
+          "type": "hasItem",
+          "itemId": "salt"
+        },
+        "effects": [
+          {
+            "type": "removeItem",
+            "itemId": "salt"
+          },
+          {
+            "type": "setFlag",
+            "key": "defeated_snake_at_cave",
+            "value": true
+          },
+          {
+            "type": "finish"
+          }
+        ]
+      },
+      {
+        "id": "cave_throw_bean",
+        "text": "시장에서 구한 퇴마 물품(소금, 팥)을 힘껏 집어 던진다!",
+        "isTrap": false,
+        "resultText": "백사를 향해 붉은 팥을 세차게 뿌렸다! 백사가 끔찍한 비명을 지르며 어둠 속으로 물러선다.",
+        "requires": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "hasItem",
+                "itemId": "salt"
+              }
+            },
+            {
               "type": "hasItem",
-              "itemId": "dog"
+              "itemId": "red_bean"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "removeItem",
+            "itemId": "red_bean"
+          },
+          {
+            "type": "setFlag",
+            "key": "defeated_snake_at_cave",
+            "value": true
+          },
+          {
+            "type": "finish"
+          }
+        ]
+      },
+      {
+        "id": "cave_dog",
+        "text": "스님의 말을 떠올리며 강아지와 함께 백사에게 맞선다!",
+        "isTrap": false,
+        "requires": {
+          "type": "flagEquals",
+          "key": "heard_monk_story",
+          "value": true
+        },
+        "effects": [
+          {
+            "type": "setFlag",
+            "key": "dog_defeated_snake",
+            "value": true
+          },
+          {
+            "type": "setFlag",
+            "key": "defeated_snake_at_cave",
+            "value": true
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "resultText": "\"영리한 개의 코만큼은 속이지 못한다.\" 노스님의 말이 떠올랐다. \"가자!\" 내 외침에 강아지가 어둠 속으로 쏜살같이 뛰어들었다."
+      },
+      {
+        "id": "cave_scream",
+        "text": "아무런 준비도구 없이 두 눈을 질끈 감고 비명만 지른다",
+        "isTrap": false,
+        "requires": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "hasItem",
+                "itemId": "salt"
+              }
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "hasItem",
+                "itemId": "red_bean"
+              }
             },
             {
               "type": "not",
               "condition": {
                 "type": "flagEquals",
-                "key": "defeated_snake_at_cave",
+                "key": "heard_monk_story",
                 "value": true
               }
             }
@@ -1142,59 +1922,77 @@
         "effects": [
           {
             "type": "setFlag",
-            "key": "defeated_snake_at_cave",
-            "value": true,
-            "overlay": "동굴에서 백사를 물리쳤다"
+            "key": "devoured_at_cave",
+            "value": true
+          },
+          {
+            "type": "finish"
           }
-        ],
-        "nextSceneId": "cave_victory"
+        ]
       }
-    ]
-  },
-  {
-    "id": "cave_victory",
-    "placeId": "cave",
+    ],
     "isEnding": false,
-    "normalText": "[TODO] 백사가 물러났다. 동굴에 고요가 찾아온다.",
-    "choices": [
-      {
-        "id": "cave_exit",
-        "text": "동굴 입구로 돌아간다",
-        "isTrap": false,
-        "nextSceneId": "cave_arrival"
-      }
-    ]
-  },
-  {
-    "id": "ending_bad",
-    "placeId": "cityhall",
-    "isEnding": true,
-    "endingType": "bad",
-    "normalText": "[TODO] 배드엔딩 — 백사에게 홀려 승천의 제물이 되었다.",
-    "choices": []
-  },
-  {
-    "id": "ending_normal",
-    "placeId": "cityhall",
-    "isEnding": true,
-    "endingType": "normal",
-    "normalText": "[TODO] 노멀엔딩 — 강아지 덕에 위기를 넘겼지만, 백사는 이듬해 다시 나타난다.",
-    "choices": []
-  },
-  {
-    "id": "ending_happy",
-    "placeId": "cityhall",
-    "isEnding": true,
-    "endingType": "happy",
-    "normalText": "[TODO] 해피엔딩 — 동굴에서 백사를 물리쳤다.",
-    "choices": []
+    "background": "assets/bg/cave_boss.png"
   },
   {
     "id": "ending_hidden",
     "placeId": "cityhall",
+    "normalText": "어둠 속에서도 강아지는 백사가 숨은 곳을 정확히 짚어 냈다. 맹렬하게 짖으며 달려든 강아지가 백사의 꼬리를 물고 늘어지자, 거대한 몸뚱이가 동굴 벽에 부딪히며 요동쳤다. 몇 번이고 뿌리치려던 백사는 끝내 비명을 지르며 동굴 깊은 곳으로 달아났다. 몇백 년 만에 찾아온 승천의 기회는 그렇게 사라졌다. 동굴 밖으로 나오자 멀리 봉림사의 종소리가 들려왔다. 나는 꼬리를 흔드는 강아지를 꼭 끌어안았다.",
+    "choices": [],
     "isEnding": true,
     "endingType": "hidden",
-    "normalText": "[TODO] 히든엔딩 — 봉림사 스님의 이야기로 백사의 한을 풀어주었다.",
-    "choices": []
+    "background": "assets/bg/cave.png"
+  },
+  {
+    "id": "ending_happy",
+    "placeId": "cityhall",
+    "normalText": "고통에 몸부림치던 거대한 백사가 마지막 힘을 짜내 다시 덤벼들려는 찰나, 곁에 있던 강아지가 맹렬하게 짖으며 놈에게 몸을 날렸다. 작은 몸으로 백사의 목덜미를 악착같이 물고 늘어지자, 백사는 고통스러운 비명을 지르며 동굴 깊은 어둠 속으로 꼬리를 감추고 사라졌다. 헉헉대는 녀석을 품에 안고 동굴 밖으로 나오자, 맑은 바깥 공기가 우리를 반기고 있었다. 잊지 못할 짜릿한 여행이었다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "happy",
+    "background": "assets/bg/cave.png"
+  },
+  {
+    "id": "ending_normal",
+    "placeId": "cityhall",
+    "normalText": "곁에 착 달라붙어 있는 강아지 덕분인지, 여행 내내 겪었던 기묘한 시선과 서늘한 기운은 어느새 자취를 감추었다. 무사히 일상으로 돌아온 나는 가끔 영천에서의 기이했던 일들을 그저 한바탕 꿈처럼 추억하곤 했다. 하지만 이듬해 영천공동축제를 앞둔 가을, 뉴스에서는 영천 일대에 원인을 알 수 없는 짙은 안개가 꼈다는 소식이 흘러나오고 있었다. 축축한 비늘 소리가 다시 들려오는 듯했다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "normal",
+    "background": "assets/bg/ending_riverside.png"
+  },
+  {
+    "id": "ending_bad",
+    "placeId": "cityhall",
+    "normalText": "평범하고 즐거운 여행이었다고 생각하며 기차역으로 향하던 참이었다. 하지만 해가 지고 축제 전야 행사가 시작될 무렵, 광장의 사람들이 일제히 고개를 돌려 나를 쳐다보았다. 모두의 눈동자가 파충류처럼 세로로 찢어져 있었다. 도망칠 곳은 어디에도 없었다. 나는 그들이 쳐놓은 거대한 덫 한가운데를 내 발로 걸어 들어온 것이다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "bad",
+    "background": "assets/bg/ending_station.png"
+  },
+  {
+    "id": "ending_bad_strikes",
+    "placeId": "cityhall",
+    "normalText": "눈앞이 핑 돌며 다리에 힘이 풀려 주저앉았다. 어쩐지 이상하다 싶었던 사람들의 친절, 묘하게 번뜩이던 눈빛들이 그제야 섬뜩한 퍼즐처럼 맞춰진다. 흐려지는 시야 끝으로, 사람의 허물을 벗어던지고 거대한 뱀의 모습으로 다가오는 그림자가 보였다. 그날 밤, 나는 영영 영천을 벗어나지 못했다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "bad"
+  },
+  {
+    "id": "ending_bad_timeout",
+    "placeId": "cityhall",
+    "normalText": "시계는 이미 밤 10시를 훌쩍 넘겼다. 어떻게든 숙소로 가려 발버둥 쳤지만, 갑자기 짙게 깔린 안개 때문에 길을 완전히 잃어버렸다. 가로등 하나 없는 칠흑 같은 어둠 속에서, 축축한 무언가가 바닥을 스치며 다가오는 소리가 점점 가까워진다. 내 바로 등 뒤에서 두 개의 노란 눈동자가 번뜩였다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "bad"
+  },
+  {
+    "id": "ending_bad_cave",
+    "placeId": "cave",
+    "normalText": "거대한 뱀의 그림자가 나를 완전히 집어삼켰다. 차갑고 끔찍한 감각이 온몸을 휘감으며 의식이 까마득히 멀어진다.",
+    "choices": [],
+    "isEnding": true,
+    "endingType": "bad",
+    "background": "assets/bg/cave_boss.png"
   }
 ]

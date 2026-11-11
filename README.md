@@ -1,4 +1,4 @@
-# 영천 칠석 이야기 — 분기형 텍스트 어드벤처 (구현 틀)
+# 흐르는 강, 머무는 뱀 — 영천 분기형 텍스트 어드벤처 (구현 틀)
 
 설계 문서 `yeongcheon-game-design.md`(프로젝트 지식) §10 파일 트리를 그대로 구현한 뼈대.
 **엔진·UI·테스트는 완성**, 콘텐츠(씬 본문·선택지·아이템)는 `src/content/*.json`에 `[TODO]` 자리로 들어가 있음.
@@ -47,7 +47,7 @@ public/assets/   bg/<placeId>_<slot>.png, items/<itemId>.png  (아직 없음 →
 - **숨은 길**: `Edge.requires`로 조건 전엔 이동 목록에서 숨김 (보현산→봉림사는 `found_bonglimsa` 플래그 필요).
 - **예약 id** (`constants.ts`): 렌터카 아이템 `car_rental`(이동 10분), 강아지 `dog`/고양이 `cat`(동행·배타), 한의 감소 플래그 `travel_discount_today`(값=분, 날 바뀌면 리셋).
 - **상태 변화 문구** (필드명은 `overlay`지만 팝업 없음): 스토리 영역 본문 아래에 붙음. `addItem`/`addGrapes`/`spendGrapes`/`strike`/`advanceTime`/`nextDay`는 기본 문구 자동. 어떤 효과든 `overlay: "..."`로 문구 지정 가능. `setFlag` 등은 기본 문구 없음. 활동 결과(`resultText`)·아이템 사용 결과·이동 불가 안내도 같은 자리에 붙음.
-- **시간대 배경**: `backgrounds.morning`은 필수, `dawn/day/evening/night`는 선택(없으면 morning 폴백). 경계: dawn <09:00, morning <12:00, day <17:00, evening <20:00, night ≥20:00.
+- **배경**: 장소당 1장(`background`), 시간대 베리에이션 없음. 파일은 `public/assets/bg/<장소id>.png` — `npm run pixelate`로 `photos/`의 사진을 픽셀화해 생성.
 
 ## 설계서와 달라진 점 (구현하며 추가)
 
@@ -75,6 +75,41 @@ public/assets/   bg/<placeId>_<slot>.png, items/<itemId>.png  (아직 없음 →
 - **무작위 만남** `content/encounters.json` + `engine/encounter.ts`: 강아지·고양이는 비매품. 야외 관광지 7곳 도착(이동) 시 20%, 연속 2번 빗나가면 다음 확정(`flags.encounter_miss_companion`). 템플릿 씬은 장소별 `<placeId>__dog_encounter`로 복제, 선택지 `$arrival` → 그 장소 진입 씬.
 - 보현산 활동: 천문과학관 둘러보기(60분), 별 보기(60분, 20:00 이후). 시장 단가 임시값: 망원경 3·렌터카 5·소금 2·팥 2.
 - 봉림사 `bonglimsa_overhear` 선택지 추가(해피 조건 `overheard_monk_story`를 켜는 곳이 없었음).
+
+## 스토리 반영 (2026-11-04)
+
+story_kit 전체(13곳 + 시작·엔딩·공통장면·아이템)를 `src/content/*.json`에 반영. 함께 바뀐 엔진 규칙:
+
+- **선택지 결과 문구** `Choice.resultText`: 같은 장면에 머물면 본문 아래, 다른 장면으로 넘어가면 본문 위에 붙음. 엔딩으로 바로 가는 선택지는 엔딩 본문 위에 나옴.
+- **백사는 '도착'할 때만 굴림**: 같은 장소 안에서 선택지로 돌아오면 다시 굴리지 않음 (백사 글이 모두 "~에 도착했다"로 시작하기 때문). 시청 내부 지점(씬 단위)은 들어갈 때마다 굴림.
+- **백사가 나오면 백사 선택지(함정/알아챔)만 보임**. (2026-11-06부터 이동·할 일 목록도 숨김 — 대답부터)
+- **전역 아이템 반응**: `ItemUseRule`에 sceneId·placeId가 둘 다 없으면 모든 장소. 우선순위 장면 > 장소 > 전역. 조건 `snakeActive`, 효과 `dispelSnake`(소금·팥으로 백사 쫓기) 추가.
+- **엔딩 본문 변형** `ENDING_SCENE_RULES`(endingRules.ts): 배드 ① 삼진 `ending_bad_strikes` ② 단서 없음 `ending_bad` ③ 숙소 마감 `ending_bad_timeout` ④ 동굴 맨손 `ending_bad_cave`.
+- **동굴 결전** `cave_boss`: 소금/팥 → `defeated_snake_at_cave` + 최종 평가, 스님 이야기 → (2026-11-06) 강아지와 맞섬 `dog_defeated_snake` + 최종 평가, 아무것도 없으면 `devoured_at_cave` → 배드(ENDING_RULES 맨 위).
+- 3일차 시청 `cityhall_final` → `cityhall_finale`(마지막 장면) → 기차역 = 최종 평가.
+
+## 2026-11-06 수정 (사용자 요청 — 상세: story_kit/00_변경기록_2026-11-06.md)
+
+- **백사·대화 중엔 이동·할 일 숨김**: `snakeActiveInScene`이면 `availableEdges`/`availableActivities`가 빈 목록.
+- **하루 1회**: 할 일은 기본, 선택지는 `Choice.oncePerDay: true`. 기록은 `GameState.doneToday`(`choice:<id>`/`activity:<id>`), `nextDay`에서 비움. → `SAVE_VERSION` 2 (예전 세이브는 '이어하기'에 안 뜸)
+- **돈 부족 안내** `Choice.needs` + `needsText`: 선택지는 보이고, 누를 때 조건이 안 맞으면 효과 없이 안내만(`requires`는 아예 숨김). 시장 구매·시청 입장료에 사용.
+- **알게 된 것** `content/facts.json` (`flag`, `text`): 가방 아래 목록. 플래그가 켜진 것만 보임. 새 '알게 된 것' 플래그를 만들면 여기에도 한 줄.
+- **`Place.hideTravel`**: 이동 목록 안 보임 (지네 동굴 — 선택지 '봉림사로 도망친다'로만 나감).
+- **히든 엔딩 조건**에 `dog_defeated_snake` 추가 (동굴에서 스님 말대로 강아지와 맞서야 히든).
+- 시청→돌할매 길은 `not visited dolhalmae` 조건(첫 장면이 돌할매라 실제로는 안 보임, 양방향 검증용).
+- 칠석 → 과일 축제 사흘 전. 시작 화면 부제 변경 제목: '흐르는 강, 머무는 뱀' (2026-11-07 확정).
+
+## 방명록 (취하리, 2026-11-04)
+
+- 취하리 `chwihari_guestbook` 씬에 `widget: 'guestbook'` → 본문 아래 메모지 판(2열 그리드, 판 안에서 스크롤). 작성자 없음, 메모 아래 작성일(YYYY.MM.DD).
+- 이야기용 메모 3장: `src/content/guestbook.json` (`crooked: true` = 삐뚤삐뚤한 글씨). 그 뒤에 관람객 메모 최신순.
+- 저장: **Firestore 공유** (모든 관람객이 같은 메모판을 봄). 연결 정보는 자동으로 잡힘:
+  1. `.env.local` 의 `VITE_GUESTBOOK_FIRESTORE_PROJECT` / `VITE_GUESTBOOK_FIRESTORE_KEY` (있으면 우선)
+  2. 없으면 Firebase Hosting 이 주는 `/__/firebase/init.json` (projectId·apiKey) — 배포본은 설정 없이 공유
+  3. 둘 다 없으면(로컬 `npm run dev`) 이 폰 localStorage(`yeongcheon_guestbook_v1`)에만 → "이 폰에만 저장돼요" 표시
+- 최초 1회: Firebase 콘솔에서 Firestore 데이터베이스 만들기 + 웹 앱 등록(init.json 에 apiKey 가 들어가려면 필요) → `npm run deploy:rules` 로 `firestore.rules` 배포 → `npm run deploy`.
+- 보안 규칙(`firestore.rules`): 읽기 누구나, 생성은 text 1~120자 + createdAt 만, 수정·삭제 금지(부적절한 메모는 콘솔에서 직접 삭제).
+- REST 직접 호출(SDK 없음) — `src/guestbook/store.ts`.
 
 ## 남은 결정 (설계서 §9 "남은 소소한 결정" 그대로)
 

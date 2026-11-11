@@ -1,0 +1,94 @@
+[
+  {
+    "flag": "lifted_stone",
+    "text": "돌할매의 돌이 이상할 만큼 가볍게 들렸다."
+  },
+  {
+    "flag": "travel_discount_today",
+    "text": "족욕 덕분에 오늘은 이동 시간이 10분씩 줄어든다."
+  },
+  {
+    "flag": "know_bohyeon_stars",
+    "text": "보현산은 밤에 별이 잘 보인다."
+  },
+  {
+    "flag": "know_eunhaesa_secret",
+    "text": "은해사 스님들이 무언가를 오랫동안 지켜왔다고 한다."
+  },
+  {
+    "flag": "know_bohyeonsa_legend",
+    "text": "옛 보현사에서는 칠석마다 스님이 한 분씩 사라져, 절을 옮겨 지은 것이 봉림사다."
+  },
+  {
+    "flag": "know_dombaegi",
+    "text": "영천 돔배기는 훌륭한 제사 음식이다."
+  },
+  {
+    "flag": "know_snake_skin_bohyeonsan",
+    "text": "보현산 가는 길에 사람 머리통만 한 뱀 허물을 봤다는 메모가 있었다."
+  },
+  {
+    "flag": "know_go_bonglimsa_early",
+    "text": "아침 9시 전에 봉림사에 가면 귀한 이야기를 들을 수 있다고 한다."
+  },
+  {
+    "flag": "found_bonglimsa",
+    "text": "보현산 숲속에 봉림사가 있다."
+  },
+  {
+    "flag": "overheard_monk_story",
+    "text": "백사가 지네 동굴에 숨어 있다."
+  },
+  {
+    "flag": "heard_monk_story",
+    "text": "옛 보현사 스님들을 데려간 건 지네가 아니라 백사였다. 백사는 승천하려고 여행객을 노린다. 영리한 개의 코는 속이지 못한다."
+  },
+  {
+    "flag": "found_cave",
+    "text": "봉림사에서 보이는 산 중턱에 지네 동굴이 있다."
+  },
+  {
+    "flag": "read_cave_stele",
+    "text": "동굴 비석: 천 년의 한을 품은 것을 조심하라."
+  },
+  {
+    "flag": "noticed_snake_cityhall",
+    "text": "시청 근처 가게에서 수상한 사람을 알아채고 피했다."
+  },
+  {
+    "flag": "noticed_snake_market",
+    "text": "시장에서 이상한 물건을 파는 상인을 피했다."
+  },
+  {
+    "flag": "noticed_snake_chwihari",
+    "text": "취하리 청년마을에서 아무도 모르는 남자를 피했다."
+  },
+  {
+    "flag": "noticed_snake_hanui",
+    "text": "한의마을에서 엉터리 진맥을 하는 한의사를 피했다."
+  },
+  {
+    "flag": "noticed_snake_eunhaesa",
+    "text": "은해사에서 혀가 갈라진 스님을 피했다."
+  },
+  {
+    "flag": "noticed_snake_bohyeonsan",
+    "text": "보현산에서 이상한 간식을 달라는 등산객을 피했다."
+  },
+  {
+    "flag": "noticed_snake_bonglimsa",
+    "text": "봉림사에서 뱀처럼 움직이는 일꾼을 피했다."
+  },
+  {
+    "flag": "noticed_snake_imgo",
+    "text": "임고서원에서 가운데 문으로 드나드는 안내원을 피했다."
+  },
+  {
+    "flag": "noticed_snake_bridge",
+    "text": "밤의 출렁다리에서 수상한 관리인을 피했다."
+  },
+  {
+    "flag": "noticed_snake_zipline",
+    "text": "밤의 짚라인 탑승장에서 맨몸으로 뛰자는 남자를 피했다."
+  }
+]

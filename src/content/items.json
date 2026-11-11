@@ -2,15 +2,14 @@
   {
     "id": "telescope",
     "name": "망원경",
-    "description": "멀리 있는 것을 볼 수 있다.",
+    "description": "멀리 있는 것을 뚜렷하게 볼 수 있는 고성능 망원경. 숲속에 숨겨진 장소를 찾을 때 유용하다.",
     "icon": "assets/items/telescope.png",
-    "category": "tool",
-    "price": 3
+    "category": "tool"
   },
   {
     "id": "dog",
     "name": "강아지",
-    "description": "여행 중 우연히 만난 든든한 동행. 고양이와 함께 데리고 다닐 수 없다.",
+    "description": "여행 중 우연히 만난 든든한 강아지. 냄새를 아주 잘 맡는다. 고양이와 함께 데리고 다닐 수 없다.",
     "icon": "assets/items/dog.png",
     "category": "companion",
     "blocksItems": [
@@ -20,7 +19,7 @@
   {
     "id": "cat",
     "name": "고양이",
-    "description": "여행 중 우연히 만난 조용한 동행. 강아지와 함께 데리고 다닐 수 없다.",
+    "description": "여행 중 우연히 만난 조용하고 도도한 고양이. 강아지와 함께 데리고 다닐 수 없다.",
     "icon": "assets/items/cat.png",
     "category": "companion",
     "blocksItems": [
@@ -30,14 +29,16 @@
   {
     "id": "car_rental",
     "name": "렌터카",
-    "description": "모든 이동이 10분으로 줄어든다.",
+    "description": "영천 곳곳을 편하게 누빌 수 있는 렌터카 열쇠. 모든 이동 시간이 10분으로 대폭 줄어든다.",
+    "icon": "assets/items/car_rental.png",
     "category": "tool",
-    "price": 5
+    "price": 10
   },
   {
     "id": "salt",
     "name": "소금",
-    "description": "[TODO]",
+    "description": "잡귀를 쫓는 데 효과적인 굵은 소금. 불길한 기운이 맴돌 때 사용하면 좋다.",
+    "icon": "assets/items/salt.png",
     "category": "consumable",
     "consumable": true,
     "price": 2
@@ -45,7 +46,8 @@
   {
     "id": "red_bean",
     "name": "팥",
-    "description": "[TODO]",
+    "description": "악귀와 액운을 막아준다는 붉은 팥. 왠지 모르게 든든한 호신용품이다.",
+    "icon": "assets/items/red_bean.png",
     "category": "consumable",
     "consumable": true,
     "price": 2

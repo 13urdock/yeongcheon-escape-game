@@ -1,5 +1,5 @@
 // content/index.ts — JSON 콘텐츠를 읽어 GameContent로 조립하고 검증한다. 상태 변경 없음.
-import type { BranchRule, Character, Choice, Encounter, EncounterDef, GameContent, Item, ItemUseRule, Place, Scene } from '../types';
+import type { BranchRule, Character, Choice, Encounter, EncounterDef, Fact, GameContent, Item, ItemUseRule, Place, Scene } from '../types';
 import { ARRIVAL_PLACEHOLDER } from '../constants';
 import placesJson from './places.json';
 import scenesJson from './scenes.json';
@@ -8,7 +8,9 @@ import charactersJson from './characters.json';
 import branchRulesJson from './branchRules.json';
 import itemUseRulesJson from './itemUseRules.json';
 import encountersJson from './encounters.json';
+import factsJson from './facts.json';
 import { validateContent } from './validate';
+import { getLang, localize, type Lang } from '../i18n';
 
 export const START_SCENE_ID = 'dolhalmae_intro';
 
@@ -52,6 +54,7 @@ export function assembleContent(parts: {
   places: Place[]; scenes: Scene[]; items: Item[]; characters: Character[];
   branchRules: BranchRule[]; itemUseRules: ItemUseRule[]; startSceneId: string;
   encounters?: EncounterDef[];
+  facts?: Fact[];
 }): GameContent {
   const expanded = expandEncounters(parts.encounters ?? [], parts.places);
   return {
@@ -62,20 +65,23 @@ export function assembleContent(parts: {
     branchRules: byId(parts.branchRules, 'branchRules'),
     itemUseRules: parts.itemUseRules,
     encounters: expanded.encounters,
+    facts: parts.facts ?? [],
     startSceneId: parts.startSceneId,
   };
 }
 
-// 앱 시작 시 한 번 호출. 검증 실패 시 예외 → 개발 중 콘솔에 문제 목록이 그대로 뜬다.
-export function loadContent(): GameContent {
+// 앱 시작·언어 변경 시 호출. 검증 실패 시 예외 → 개발 중 콘솔에 문제 목록이 그대로 뜬다.
+// lang = 'en'이면 문구 필드만 i18n/en.json 사전으로 바꾼다 (id·조건은 그대로).
+export function loadContent(lang: Lang = getLang()): GameContent {
   const content = assembleContent({
-    places: placesJson as Place[],
-    scenes: scenesJson as Scene[],
-    items: itemsJson as Item[],
-    characters: charactersJson as Character[],
+    places: localize(placesJson as Place[], lang),
+    scenes: localize(scenesJson as Scene[], lang),
+    items: localize(itemsJson as Item[], lang),
+    characters: localize(charactersJson as Character[], lang),
     branchRules: branchRulesJson as BranchRule[],
-    itemUseRules: itemUseRulesJson as ItemUseRule[],
-    encounters: encountersJson as EncounterDef[],
+    itemUseRules: localize(itemUseRulesJson as ItemUseRule[], lang),
+    encounters: localize(encountersJson as EncounterDef[], lang),
+    facts: localize(factsJson as Fact[], lang),
     startSceneId: START_SCENE_ID,
   });
   validateContent(content);

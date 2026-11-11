@@ -22,11 +22,13 @@ export function isEntryScene(state: GameState, content: GameContent): boolean {
   return scene.id === entrySceneId(content.places[scene.placeId]);
 }
 
-// 현재 장소에서 노출되는 이동 목록(requires 통과분)과 각 실제 비용. 진입 씬이 아니면 빈 목록.
+// 현재 장소에서 노출되는 이동 목록(requires 통과분)과 각 실제 비용.
+// 진입 씬이 아니거나, 백사가 나와 있거나(대답부터 해야 함), 장소가 hideTravel이면 빈 목록.
 export function availableEdges(state: GameState, content: GameContent): { edge: Edge; cost: number; name: string }[] {
-  if (!isEntryScene(state, content)) return [];
+  if (!isEntryScene(state, content) || state.snakeActiveInScene) return [];
   const scene = content.scenes[state.currentSceneId];
   const place = content.places[scene.placeId];
+  if (place.hideTravel) return [];
   return place.connections
     .filter((e) => passes(e.requires, state))
     .map((edge) => ({ edge, cost: computeTravelCost(state, edge.travelCost), name: content.places[edge.toPlaceId].name }));

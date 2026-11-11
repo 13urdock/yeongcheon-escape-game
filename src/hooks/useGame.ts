@@ -1,14 +1,15 @@
 // hooks/useGame.ts — GameState를 보유하고 엔진 함수를 래핑하며 매 변경마다 자동 저장. 규칙 계산은 엔진에 위임.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { Activity, Choice, EndingType, GameContent, GameState, Scene } from '../types';
+import type { Activity, Choice, EndingReason, EndingType, GameContent, GameState, Scene } from '../types';
 import {
   applyChoice, availableActivities, renderTextOf, rollEncounter, availableEdges, checkLodgingDeadline, clearSave, createInitialState,
-  doActivity, enterScene, findEndingScene, hasSave, loadGame, pickBackground, saveGame, travelTo, useItem,
+  doActivity, enterScene, hasSave, loadGame, pickEndingScene, saveGame, travelTo, useItem,
   visibleChoicesOf,
 } from '../engine';
+import { ui } from '../i18n';
 
 export type Phase = 'start' | 'play' | 'ending';
-export type EndingReason = 'strikes' | 'timeout' | 'final';
+export type { EndingReason };
 
 export interface SceneViewModel {
   scene: Scene;
@@ -18,13 +19,15 @@ export interface SceneViewModel {
   placeName: string;
 }
 
-export interface EndingInfo { type: EndingType; reason: EndingReason; text: string }
+// lead = 엔딩 직전 행동의 결과 문구(예: 동굴에서 소금을 던진 장면, 세 번째 함정). 엔딩 본문 위에 나온다.
+export interface EndingInfo { type: EndingType; reason: EndingReason; text: string; lead?: string; background?: string }
 
 // 스토리 영역에서 본문 아래에 덧붙는 문구. 이 게임에 팝업은 없다.
+// - lead:   선택지 결과 문구 중 '다음 장면으로 넘어가는 말' (본문 위에 나옴)
 // - status: 효과로 생긴 상태 변화 (포도알 +3, 강아지을(를) 얻었다 …)
-// - text:   활동·아이템 사용의 결과 서술
+// - text:   선택지·활동·아이템 사용의 결과 서술 (본문 아래)
 // - warn:   이동 불가 등 안내
-export interface Note { kind: 'status' | 'text' | 'warn'; text: string }
+export interface Note { kind: 'lead' | 'status' | 'text' | 'warn'; text: string }
 
 export interface GameApi {
   phase: Phase;
@@ -44,14 +47,8 @@ export interface GameApi {
   use: (itemId: string) => void;   // 결과는 notes로 스토리 영역에 붙는다
 }
 
-const BLOCK_MESSAGES: Record<string, string> = {
-  no_edge: '그곳으로는 갈 수 없다.',
-  time_over: '너무 늦었다. 오늘은 더 이동할 시간이 없다.',
-  closed: '아직 문을 열지 않았다.',
-  closed_hours: '지금은 운영 시간이 아니다.',
-  requires_unmet: '지금은 할 수 없다.',
-  not_found: '지금은 할 수 없다.',
-};
+// 이동·할 일이 막혔을 때 안내 (현재 언어)
+const blockMessage = (reason: string) => ui().block[reason] ?? ui().block.not_found;
 
 const statusNotes = (list: string[]): Note[] => list.map((text) => ({ kind: 'status', text }));
 
@@ -63,6 +60,8 @@ export function useGame(content: GameContent): GameApi {
   const [ending, setEnding] = useState<EndingInfo | null>(null);
   const [notes, setNotes] = useState<Note[]>([]);
   const [canContinue, setCanContinue] = useState<boolean>(() => hasSave());
+  // 선택지·활동·아이템이 잠깐 바꾼 그림. 다른 씬에 들어가면 지운다 (저장하지 않음).
+  const [bgOverride, setBgOverride] = useState<string | null>(null);
 
   // 자동 저장: 플레이 중 state가 바뀔 때마다
   useEffect(() => {
@@ -76,22 +75,24 @@ export function useGame(content: GameContent): GameApi {
   }, []);
 
   // 엔딩 화면으로 전환하고 세이브를 지운다.
-  const showEnding = useCallback((s: GameState, type: EndingType, reason: EndingReason) => {
-    const scene = findEndingScene(type, content);
+  const showEnding = useCallback((s: GameState, type: EndingType, reason: EndingReason, lead?: string) => {
+    const scene = pickEndingScene(type, reason, s, content);
     setState(s);
-    setEnding({ type, reason, text: scene?.normalText ?? '' });
+    setEnding({ type, reason, text: scene?.normalText ?? '', lead, background: scene?.background });
     setPhase('ending');
     clearSave();
     setCanContinue(false);
   }, [content]);
 
   // 씬 진입 공통 경로: enterScene → 숙소 마감 검사 → 뷰 갱신. carry = 이 진입을 만든 행동의 결과 문구.
-  const go = useCallback((s: GameState, sceneId: string, carry: Note[] = []) => {
-    const r = enterScene(s, sceneId, content);
+  // arrival = 이 장소에 '도착'하는 진입인지 (false면 장소 단위 백사를 다시 굴리지 않음)
+  const go = useCallback((s: GameState, sceneId: string, carry: Note[] = [], arrival = true) => {
+    const r = enterScene(s, sceneId, content, Math.random, { arrival });
     if (checkLodgingDeadline(r.state, content)) { showEnding(r.state, 'bad', 'timeout'); return; }
     setState(r.state);
     setView({ scene: r.scene, renderText: r.renderText, visibleChoices: r.visibleChoices, background: r.background, placeName: content.places[r.scene.placeId].name });
     setNotes(carry);
+    setBgOverride(null);
     setPhase('play');
   }, [content, showEnding]);
 
@@ -105,7 +106,7 @@ export function useGame(content: GameContent): GameApi {
       scene,
       renderText: renderTextOf(scene, s, content),
       visibleChoices: visibleChoicesOf(scene, s),
-      background: pickBackground(place.backgrounds, s.timeMinutes),
+      background: scene.background ?? place.background,
       placeName: place.name,
     });
   }, [content, showEnding]);
@@ -118,7 +119,7 @@ export function useGame(content: GameContent): GameApi {
   const continueGame = useCallback(() => {
     const saved = loadGame();
     if (!saved) { startNew(); return; }
-    setEnding(null); setNotes([]);
+    setEnding(null); setNotes([]); setBgOverride(null);
     // 저장된 씬을 재진입하되 백사 결과는 저장값을 유지
     refresh(saved);
     setPhase('play');
@@ -126,21 +127,30 @@ export function useGame(content: GameContent): GameApi {
 
   const restart = useCallback(() => {
     setCanContinue(hasSave());
-    setState(null); setView(null); setEnding(null); setNotes([]);
+    setState(null); setView(null); setEnding(null); setNotes([]); setBgOverride(null);
     setPhase('start');
   }, []);
 
   const choose = useCallback((choice: Choice) => {
     if (!state) return;
     const r = applyChoice(state, choice, content);
-    if (r.gameOver) { showEnding(r.state, r.gameOver, r.gameOver === 'bad' && r.state.strikes >= 3 ? 'strikes' : 'final'); return; }
-    go(r.state, r.nextSceneId!, statusNotes(r.overlays));
-  }, [state, content, showEnding, go]);
+    if (r.refused) { appendNotes([{ kind: 'warn', text: r.refused }]); return; }
+    if (r.gameOver) { showEnding(r.state, r.gameOver, r.gameOver === 'bad' && r.state.strikes >= 3 ? 'strikes' : 'final', r.resultText); return; }
+    const from = content.scenes[state.currentSceneId];
+    const to = content.scenes[r.nextSceneId!];
+    // 다른 장소로 넘어가거나 만남(강아지·고양이) 장면을 마치고 장소로 들어가면 '도착'
+    const fromEncounter = content.encounters.some((e) => e.sceneIdsByPlace[from.placeId]?.includes(from.id));
+    const arrival = from.placeId !== to.placeId || fromEncounter;
+    // 결과 문구: 같은 장면에 머물면 본문 아래, 다른 장면으로 넘어가면 본문 위(이어지는 말)
+    const said: Note[] = r.resultText ? [{ kind: from.id === to.id ? 'text' : 'lead', text: r.resultText }] : [];
+    go(r.state, r.nextSceneId!, [...said, ...statusNotes(r.overlays)], arrival);
+    if (choice.background) setBgOverride(choice.background);
+  }, [state, content, showEnding, go, appendNotes]);
 
   const travel = useCallback((placeId: string) => {
     if (!state) return;
     const r = travelTo(state, placeId, content);
-    if (r.blocked) { appendNotes([{ kind: 'warn', text: BLOCK_MESSAGES[r.blocked] }]); return; }
+    if (r.blocked) { appendNotes([{ kind: 'warn', text: blockMessage(r.blocked) }]); return; }
     // 도착 시 무작위 만남(강아지·고양이) 굴림 — 맞으면 진입 씬 대신 만남 씬으로
     const enc = rollEncounter(r.state, placeId, content);
     go(enc.state, enc.sceneId ?? r.nextSceneId!);
@@ -150,16 +160,17 @@ export function useGame(content: GameContent): GameApi {
   const activity = useCallback((activityId: string) => {
     if (!state) return;
     const r = doActivity(state, activityId, content);
-    if (r.blocked) { appendNotes([{ kind: 'warn', text: BLOCK_MESSAGES[r.blocked] }]); return; }
+    if (r.blocked) { appendNotes([{ kind: 'warn', text: blockMessage(r.blocked) }]); return; }
     const done: Note[] = [];
     if (r.resultText) done.push({ kind: 'text', text: r.resultText });
     done.push(...statusNotes(r.overlays));
     if (!done.length) {
       const a = availableActivities(state, content).find((x) => x.id === activityId);
-      if (a) done.push({ kind: 'status', text: `${a.name} — ${r.state.timeMinutes - state.timeMinutes}분이 흘렀다` });
+      if (a) done.push({ kind: 'status', text: ui().activityTimePassed(a.name, r.state.timeMinutes - state.timeMinutes) });
     }
     if (r.goToSceneId) { go(r.state, r.goToSceneId, done); return; }
     refresh(r.state);
+    setBgOverride(r.background ?? null);
     appendNotes(done);
   }, [state, content, appendNotes, go, refresh]);
 
@@ -168,19 +179,21 @@ export function useGame(content: GameContent): GameApi {
     if (!state) return;
     const r = useItem(state, itemId, content);
     const used: Note[] = [
-      { kind: 'status', text: `${content.items[itemId]?.name ?? itemId} 사용` },
+      { kind: 'status', text: ui().usedItem(content.items[itemId]?.name ?? itemId) },
       { kind: 'text', text: r.resultText },
       ...statusNotes(r.overlays),
     ];
-    if (r.gameOver) { showEnding(r.state, r.gameOver, 'final'); return; }
+    if (r.gameOver) { showEnding(r.state, r.gameOver, 'final', r.resultText); return; }
     if (r.nextSceneId) { go(r.state, r.nextSceneId, used); return; }
-    if (r.matched) refresh(r.state);
+    if (r.matched) { refresh(r.state); setBgOverride(r.background ?? null); }
     appendNotes(used);
   }, [state, content, appendNotes, showEnding, go, refresh]);
 
   const edges = useMemo(() => (state && phase === 'play' ? availableEdges(state, content) : []), [state, phase, content]);
   const activities = useMemo(() => (state && phase === 'play' ? availableActivities(state, content) : []), [state, phase, content]);
 
-  return { phase, state, view, ending, notes, edges, activities, canContinue,
+  const shownView = useMemo(() => (view && bgOverride ? { ...view, background: bgOverride } : view), [view, bgOverride]);
+
+  return { phase, state, view: shownView, ending, notes, edges, activities, canContinue,
     startNew, continueGame, restart, choose, travel, activity, use };
 }

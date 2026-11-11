@@ -22,15 +22,6 @@ export interface Character {
   isSnakeDisguise: boolean;
 }
 
-// 같은 장소도 시간대에 따라 배경이 다름. morning은 필수(폴백).
-export interface TimedBackground {
-  dawn?: string;
-  morning: string;
-  day?: string;
-  evening?: string;
-  night?: string;
-}
-
 export interface Edge {
   toPlaceId: string;
   travelCost: number;       // 기본 30, 시청↔시장 0. 차 렌트/한의 감소는 런타임 계산
@@ -44,12 +35,13 @@ export interface Activity {
   effects?: EffectWithOverlay[];
   requires?: FlagCondition;
   resultText?: string;      // 완료 시 본문에 덧붙일 문구(선택)
+  background?: string;      // 이 활동을 한 직후 화면의 배경(장소 배경 대신). 예: assets/bg/winery_vineyard.png
 }
 
 export interface Place {
   id: string;
   name: string;
-  backgrounds: TimedBackground;
+  background: string;       // 장소 배경 1장 (시간대 베리에이션 없음). 예: assets/bg/dolhalmae.png
   lodging: boolean;
   connections: Edge[];
   activities: Activity[];
@@ -62,6 +54,7 @@ export interface Place {
   // (openFrom/openUntil은 '도착 자체'를 막는 출입 시간 — 예: 봉림사 05:00)
   operatingHours?: { from: number; to: number };
   closedText?: string;      // 운영 시간 밖 도착 본문. 없으면 normalText + CLOSED_NOTICE
+  hideTravel?: boolean;     // true = 이동 목록을 보여 주지 않음 (지네 동굴: 선택지로만 빠져나감)
 }
 
 export interface Choice {
@@ -72,6 +65,13 @@ export interface Choice {
   nextSceneId?: string;
   resolveNextScene?: string; // BranchRule id
   requires?: FlagCondition;
+  resultText?: string;       // 누르면 나오는 결과 문구 (다음 화면 본문 위/아래에 붙음)
+  oncePerDay?: boolean;      // true = 한 번 고르면 그날은 다시 안 보임 (다음 날 다시 보임)
+  // 보이기는 하지만 누를 때 이 조건이 안 맞으면 아무 일도 없이 needsText만 나온다 (예: 포도알 부족).
+  // requires(안 보임)와 달리, 플레이어가 '돈이 있어야 살 수 있다'는 걸 알 수 있게 한다.
+  needs?: FlagCondition;
+  needsText?: string;
+  background?: string;      // 이 선택지를 누른 직후 화면(넘어간 씬 포함, 다음 씬 이동 전까지)의 배경(장소 배경 대신). 예: assets/bg/cave_stele.png
 }
 
 export interface Scene {
@@ -85,7 +85,11 @@ export interface Scene {
   triggerCondition?: FlagCondition; // 같은 placeId 진입 시 조건 만족하면 이 씬으로 대체 진입(미방문 씬만)
   isEnding: boolean;
   endingType?: EndingType;
+  widget?: SceneWidget;     // 본문 아래 특수 화면 (예: 취하리 방명록 메모지 판)
+  background?: string;      // 이 씬의 배경(장소 배경 대신). 예: assets/bg/market_spot_1.png
 }
+
+export type SceneWidget = 'guestbook';
 
 export interface BranchRule {
   id: string;
@@ -93,7 +97,7 @@ export interface BranchRule {
   fallback: string;
 }
 
-// 씬 × 아이템 사용 반응. sceneId 규칙 > placeId 규칙 우선.
+// 씬 × 아이템 사용 반응. sceneId 규칙 > placeId 규칙 > 전역 규칙(sceneId·placeId 둘 다 없음 = 모든 장소) 우선.
 export interface ItemUseRule {
   id: string;
   itemId: string;
@@ -103,6 +107,7 @@ export interface ItemUseRule {
   resultText: string;
   effects?: EffectWithOverlay[];
   consumeItem?: boolean;
+  background?: string;      // 이 아이템을 쓴 직후 화면의 배경(장소 배경 대신). 예: assets/bg/bonglimsa_lookout.png
 }
 
 // 무작위 만남 (강아지·고양이 등). 이동으로 장소에 도착할 때만 굴린다.
@@ -129,6 +134,12 @@ export interface Encounter {
   sceneIdsByPlace: Record<string, string[]>;
 }
 
+// 가방 아래 '알게 된 것' 목록. flags[flag]가 참(false·0·빈 문자열 아님)이면 text를 보여 준다.
+export interface Fact {
+  flag: string;
+  text: string;
+}
+
 export interface GameContent {
   items: Record<string, Item>;
   characters: Record<string, Character>;
@@ -137,5 +148,6 @@ export interface GameContent {
   branchRules: Record<string, BranchRule>;
   itemUseRules: ItemUseRule[];
   encounters: Encounter[];
+  facts: Fact[];
   startSceneId: string;
 }

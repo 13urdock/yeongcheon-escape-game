@@ -7,7 +7,7 @@ import { applyChoice, availableActivities, availableEdges, createInitialState, d
 import { CLOSED_NOTICE } from '../constants';
 
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
-  id, name: id, backgrounds: { morning: `${id}.png` }, lodging: false, connections: [], activities: [], snakeCanAppear: false, ...extra,
+  id, name: id, background: `${id}.png`, lodging: false, connections: [], activities: [], snakeCanAppear: false, ...extra,
 });
 const scene = (id: string, placeId: string, extra: Partial<Scene> = {}): Scene => ({
   id, placeId, normalText: `${id} text`, choices: [], isEnding: false, ...extra,
@@ -112,10 +112,13 @@ describe('실제 콘텐츠 루트', () => {
     expect(arrived.state.timeMinutes).toBeLessThan(540);
     expect(arrived.scene.id).toBe('bonglimsa_early_event');
   });
-  it('동굴: 봉림사에서 망원경 → 마지막 날 + 강아지일 때만 길이 열린다', () => {
+  it('동굴: 봉림사에서 망원경 → 마지막 날 + 강아지일 때만 발견·길이 열린다', () => {
     let s = enterScene({ ...createInitialState(c, 0), items: ['telescope'], day: 2 }, 'bonglimsa_arrival', c, never).state;
-    s = useItem(s, 'telescope', c).state;
+    // (2026-11-04 00_아이템.md) 동굴 발견 자체가 '마지막 날 + 강아지' 조건
+    expect(useItem(s, 'telescope', c).state.flags.found_cave).toBeUndefined();
+    s = useItem({ ...s, day: 3, items: ['telescope', 'dog'] }, 'telescope', c).state;
     expect(s.flags.found_cave).toBe(true);
+    s = { ...s, day: 2, items: ['telescope'] };
     const names = (x: typeof s) => availableEdges(x, c).map((e) => e.edge.toPlaceId);
     expect(names(s)).not.toContain('cave');
     expect(names({ ...s, day: 3 })).not.toContain('cave');
@@ -124,13 +127,16 @@ describe('실제 콘텐츠 루트', () => {
   it('시청 도착엔 백사 없음, 내부 지점은 입장료(포도알)를 낸다', () => {
     const s = enterScene({ ...createInitialState(c, 0), grapes: 3 }, 'cityhall_arrival', c, () => 0).state;
     expect(s.snakeActiveInScene).toBe(false);
-    const go = c.scenes.cityhall_walk.choices.find((x) => x.id === 'cityhall_walk_to_1')!;
-    expect(applyChoice(s, go, c).state.grapes).toBe(2);
-    expect(enterScene(s, 'cityhall_spot_1', c, () => 0).state.snakeActiveInScene).toBe(true);
+    // 지점 2(다방)는 유료 1, 지점 3(도서관)은 공공시설 0 (구내식당은 2026-11-06 삭제)
+    const paid = c.scenes.cityhall_walk.choices.find((x) => x.id === 'cityhall_walk_to_2')!;
+    expect(applyChoice(s, paid, c).state.grapes).toBe(2);
+    const free = c.scenes.cityhall_walk.choices.find((x) => x.id === 'cityhall_walk_to_3')!;
+    expect(applyChoice(s, free, c).state.grapes).toBe(3);
+    expect(enterScene(s, 'cityhall_spot_3', c, () => 0).state.snakeActiveInScene).toBe(true);
   });
   it('보현산 별 보기는 20시 이후에만', () => {
     const at = (m: number) => availableActivities(enterScene({ ...createInitialState(c, 0), timeMinutes: m }, 'bohyeonsan_arrival', c, never).state, c).map((a) => a.id);
-    expect(at(600)).toEqual(['observatory_tour']);
-    expect(at(1200)).toEqual(['observatory_tour', 'stargazing']);
+    expect(at(600)).not.toContain('stargazing');
+    expect(at(1200)).toContain('stargazing');
   });
 });

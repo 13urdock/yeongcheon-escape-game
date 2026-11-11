@@ -1,23 +1,7 @@
-// engine/time.ts — 시간대 슬롯·시계 표시·숙소 마감(고립) 판정
-import type { GameContent, GameState, Place, TimedBackground } from '../types';
+// engine/time.ts — 시계 표시·숙소 마감(고립) 판정
+import type { GameContent, GameState, Place } from '../types';
 import { DAY_END_MIN } from '../constants';
 import { computeTravelCost } from './travel';
-
-export type TimeSlot = keyof TimedBackground;
-
-// 배경 이미지 슬롯 선택. 경계값은 설계서 §6-5 초안값.
-export function getTimeSlot(timeMinutes: number): TimeSlot {
-  if (timeMinutes < 540) return 'dawn';      // ~08:59
-  if (timeMinutes < 720) return 'morning';   // 09:00~11:59
-  if (timeMinutes < 1020) return 'day';      // 12:00~16:59
-  if (timeMinutes < 1200) return 'evening';  // 17:00~19:59
-  return 'night';                            // 20:00~
-}
-
-// 슬롯 이미지가 없으면 morning으로 폴백.
-export function pickBackground(bg: TimedBackground, timeMinutes: number): string {
-  return bg[getTimeSlot(timeMinutes)] ?? bg.morning;
-}
 
 // UI 시계용. 540 → "09:00". 24시 넘김은 표시상 wrap.
 export function formatClock(timeMinutes: number): string {

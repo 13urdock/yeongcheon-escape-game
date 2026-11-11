@@ -17,7 +17,9 @@ export type Effect =
   // 하루 종료(숙박). wakeMinutes 미지정 시 다음날 09:00. 새벽 예불 등은 300(05:00)으로 지정.
   | { type: 'nextDay'; wakeMinutes?: number; wakePlaceId?: string }
   // 최종 평가 진입: ENDING_RULES로 엔딩을 판정하고 게임을 끝낸다 (마지막 날 최종 국면에서 사용)
-  | { type: 'finish' };
+  | { type: 'finish' }
+  // 지금 씬의 백사를 쫓아낸다(소금·팥). 본문·선택지가 평소 버전으로 돌아감.
+  | { type: 'dispelSnake' };
 
 // 각 Effect에 선택적으로 붙는 오버레이 문구(엔진 기본 문구 override)
 export type EffectWithOverlay = Effect & { overlay?: string };
@@ -35,6 +37,7 @@ export type FlagCondition =
   | { type: 'timeAfter'; minutes: number }    // timeMinutes >= minutes
   | { type: 'dayEquals'; day: number }        // 1~3
   | { type: 'companionIs'; companion: 'dog' | 'cat' | null }
+  | { type: 'snakeActive' }                   // 지금 씬에 백사가 나와 있음 (아이템 반응 분기용)
   | { type: 'and'; conditions: FlagCondition[] }
   | { type: 'or'; conditions: FlagCondition[] }
   | { type: 'not'; condition: FlagCondition };

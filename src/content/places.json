@@ -2,9 +2,7 @@
   {
     "id": "dolhalmae",
     "name": "돌할매",
-    "backgrounds": {
-      "morning": "assets/bg/dolhalmae_morning.png"
-    },
+    "background": "assets/bg/dolhalmae.png",
     "lodging": false,
     "connections": [
       {
@@ -18,9 +16,7 @@
   {
     "id": "winery",
     "name": "와이너리",
-    "backgrounds": {
-      "morning": "assets/bg/winery_morning.png"
-    },
+    "background": "assets/bg/winery.png",
     "lodging": false,
     "connections": [
       {
@@ -38,18 +34,29 @@
             "type": "addGrapes",
             "amount": 3
           }
-        ]
+        ],
+        "resultText": "달콤하면서도 깊은 풍미를 자랑하는 영천 와인을 종류별로 시음했다. 입안 가득 남는 훌륭한 여운과 함께 포도알도 얻었다.",
+        "background": "assets/bg/winery_cellar.png"
       },
       {
         "id": "grape_picking",
-        "name": "포도 따기 (미니게임 자리)",
+        "name": "포도 따기",
         "durationMinutes": 60,
         "effects": [
           {
             "type": "addGrapes",
             "amount": 5
           }
-        ]
+        ],
+        "resultText": "가위를 들고 밭으로 나가 탐스럽게 열린 포도송이를 조심스레 수확했다. 바구니가 묵직해진 만큼 주머니도 풍족해졌다!",
+        "background": "assets/bg/winery_vineyard.png"
+      },
+      {
+        "id": "oak_guestbook",
+        "name": "오크통에 방명록 남기기",
+        "durationMinutes": 10,
+        "resultText": "한쪽에 마련된 빈 오크통 표면에 마커로 내 이름과 소원을 작게 적어두었다. 좋은 추억이 될 것 같다.",
+        "background": "assets/bg/winery_cellar.png"
       }
     ],
     "snakeCanAppear": false
@@ -57,9 +64,7 @@
   {
     "id": "bohyeonsan",
     "name": "보현산",
-    "backgrounds": {
-      "morning": "assets/bg/bohyeonsan_morning.png"
-    },
+    "background": "assets/bg/bohyeonsan.png",
     "lodging": false,
     "connections": [
       {
@@ -87,8 +92,14 @@
     "activities": [
       {
         "id": "observatory_tour",
-        "name": "천문과학관 둘러보기",
-        "durationMinutes": 60
+        "name": "천문과학관 둘러보기 (14시부터)",
+        "durationMinutes": 60,
+        "resultText": "신비로운 우주와 별자리 이야기를 관람하며 유익한 시간을 보냈다. 우주의 광활함에 비하면 내 걱정은 아주 작게 느껴진다.",
+        "requires": {
+          "type": "timeAfter",
+          "minutes": 840
+        },
+        "background": "assets/bg/bohyeonsan_museum.png"
       },
       {
         "id": "stargazing",
@@ -97,7 +108,15 @@
         "requires": {
           "type": "timeAfter",
           "minutes": 1200
-        }
+        },
+        "resultText": "칠흑 같은 어둠이 내린 산 위로 은하수가 쏟아질 듯 반짝인다. 영천의 밤하늘이 선사하는 평생 잊지 못할 눈부신 절경이다.",
+        "background": "assets/bg/bohyeonsan_stars.png"
+      },
+      {
+        "id": "coin_telescope",
+        "name": "산자락 망원경 전망대 구경",
+        "durationMinutes": 10,
+        "resultText": "동전을 넣는 망원경이 고장 나 있다. 내 개인 망원경이 있다면 산속 깊은 곳까지 훤히 볼 수 있을 것 같은데 아쉽다."
       }
     ],
     "snakeCanAppear": true
@@ -105,9 +124,7 @@
   {
     "id": "eunhaesa",
     "name": "은해사",
-    "backgrounds": {
-      "morning": "assets/bg/eunhaesa_morning.png"
-    },
+    "background": "assets/bg/eunhaesa.png",
     "lodging": true,
     "connections": [
       {
@@ -115,15 +132,20 @@
         "travelCost": 30
       }
     ],
-    "activities": [],
+    "activities": [
+      {
+        "id": "bows_108",
+        "name": "108배 올리기",
+        "durationMinutes": 30,
+        "resultText": "땀을 뻘뻘 흘리며 108배를 마쳤다. 몸은 고되지만 마음속 묵은 때가 씻겨나간 듯 개운하다."
+      }
+    ],
     "snakeCanAppear": true
   },
   {
     "id": "chwihari",
     "name": "취하리 청년마을",
-    "backgrounds": {
-      "morning": "assets/bg/chwihari_morning.png"
-    },
+    "background": "assets/bg/chwihari.png",
     "lodging": true,
     "connections": [
       {
@@ -141,9 +163,7 @@
   {
     "id": "bonglimsa",
     "name": "봉림사",
-    "backgrounds": {
-      "morning": "assets/bg/bonglimsa_morning.png"
-    },
+    "background": "assets/bg/bonglimsa.png",
     "lodging": false,
     "connections": [
       {
@@ -184,7 +204,9 @@
             "key": "prayed_at_bonglimsa",
             "value": true
           }
-        ]
+        ],
+        "resultText": "부처님 앞에 엎드려 경건한 마음으로 예불을 올렸다. 복잡했던 마음이 가라앉고 맑은 기운이 채워졌다.",
+        "background": "assets/bg/bonglimsa_hall.png"
       },
       {
         "id": "help_monks",
@@ -196,7 +218,8 @@
             "key": "helped_monks",
             "value": true
           }
-        ]
+        ],
+        "resultText": "마당의 잡초를 뽑고 불당을 청소하며 땀을 흘렸다. 스님들이 수고했다며 인자한 미소를 지으셨다."
       }
     ],
     "snakeCanAppear": true,
@@ -205,9 +228,7 @@
   {
     "id": "imgo",
     "name": "임고서원",
-    "backgrounds": {
-      "morning": "assets/bg/imgo_morning.png"
-    },
+    "background": "assets/bg/imgo.png",
     "lodging": false,
     "connections": [
       {
@@ -221,9 +242,7 @@
   {
     "id": "market",
     "name": "시장",
-    "backgrounds": {
-      "morning": "assets/bg/market_morning.png"
-    },
+    "background": "assets/bg/market.png",
     "lodging": false,
     "connections": [
       {
@@ -237,18 +256,12 @@
   {
     "id": "cityhall",
     "name": "시청",
-    "backgrounds": {
-      "morning": "assets/bg/cityhall_morning.png"
-    },
+    "background": "assets/bg/cityhall.png",
     "lodging": true,
     "connections": [
       {
         "toPlaceId": "market",
         "travelCost": 0
-      },
-      {
-        "toPlaceId": "dolhalmae",
-        "travelCost": 30
       },
       {
         "toPlaceId": "winery",
@@ -273,17 +286,39 @@
       {
         "toPlaceId": "hanui",
         "travelCost": 30
+      },
+      {
+        "toPlaceId": "dolhalmae",
+        "travelCost": 30,
+        "requires": {
+          "type": "not",
+          "condition": {
+            "type": "visited",
+            "placeId": "dolhalmae"
+          }
+        }
       }
     ],
-    "activities": [],
+    "activities": [
+      {
+        "id": "festival_prep",
+        "name": "영천공동축제 준비 돕기",
+        "durationMinutes": 60,
+        "effects": [
+          {
+            "type": "addGrapes",
+            "amount": 2
+          }
+        ],
+        "resultText": "시청 직원들을 도와 축제 홍보 현수막과 청사초롱을 다는 일을 거들었다. 땀방울을 닦아내자 직원이 고맙다며 포도알을 쥐여주었다."
+      }
+    ],
     "snakeCanAppear": false
   },
   {
     "id": "hanui",
     "name": "한의마을",
-    "backgrounds": {
-      "morning": "assets/bg/hanui_morning.png"
-    },
+    "background": "assets/bg/hanui.png",
     "lodging": true,
     "connections": [
       {
@@ -305,9 +340,17 @@
             "type": "setFlag",
             "key": "travel_discount_today",
             "value": 10,
-            "overlay": "몸이 가벼워졌다. 오늘 이동시간 -10분"
+            "overlay": "알게 된 것: 피로가 풀려 오늘 하루 이동 시간이 10분씩 줄어든다"
           }
-        ]
+        ],
+        "resultText": "따뜻한 한방 약물에 발을 담그니 피로가 눈 녹듯 사라지고 온몸에 활기가 돈다. 발걸음이 한결 가벼워졌다!",
+        "background": "assets/bg/hanui_footbath.png"
+      },
+      {
+        "id": "herbal_soap",
+        "name": "한방 비누 만들기",
+        "durationMinutes": 30,
+        "resultText": "은은한 약초 향이 나는 천연 비누를 만들었다. 손을 씻을 때마다 기분이 좋아질 것 같다."
       }
     ],
     "snakeCanAppear": true
@@ -315,9 +358,7 @@
   {
     "id": "bridge",
     "name": "출렁다리",
-    "backgrounds": {
-      "morning": "assets/bg/bridge_morning.png"
-    },
+    "background": "assets/bg/bridge.png",
     "lodging": false,
     "connections": [
       {
@@ -325,26 +366,19 @@
         "travelCost": 30
       }
     ],
-    "activities": [
-      {
-        "id": "cross_bridge",
-        "name": "출렁다리 건너기",
-        "durationMinutes": 30
-      }
-    ],
+    "activities": [],
     "snakeCanAppear": false,
     "snakeFixedFrom": 1200,
     "operatingHours": {
-      "from": 540,
-      "to": 1020
-    }
+      "from": 600,
+      "to": 1140
+    },
+    "closedText": "탁 트인 호수 위를 가로지르는 아찔한 보현산댐 출렁다리 입구다. 하지만 아쉽게도 입구 철문이 굳게 닫혀 있고 '금일 운영 종료' 팻말이 걸려 있다. 거대한 다리의 웅장한 실루엣만 눈에 담고 다음을 기약해야 할 것 같다."
   },
   {
     "id": "zipline",
     "name": "짚라인",
-    "backgrounds": {
-      "morning": "assets/bg/zipline_morning.png"
-    },
+    "background": "assets/bg/zipline.png",
     "lodging": false,
     "connections": [
       {
@@ -356,7 +390,8 @@
       {
         "id": "ride_zipline",
         "name": "짚라인 타기",
-        "durationMinutes": 30
+        "durationMinutes": 30,
+        "resultText": "안전 장비를 차고 허공으로 몸을 던졌다. 산바람을 가르며 하늘을 나는 듯한 엄청난 속도감에 스트레스가 뻥 뚫리는 기분이다!"
       }
     ],
     "snakeCanAppear": false,
@@ -364,14 +399,13 @@
     "operatingHours": {
       "from": 540,
       "to": 1020
-    }
+    },
+    "closedText": "보현산 자락의 짚라인 탑승장이다. 하지만 굳게 닫힌 문 앞에는 '금일 운행 종료'라는 팻말만 덩그러니 놓여 있다. 하늘을 가로지르는 와이어는 텅 빈 채 고요한 산바람만 스쳐 지나간다. 아쉽지만 짜릿한 비행은 다음을 기약해야겠다."
   },
   {
     "id": "cave",
     "name": "지네 동굴",
-    "backgrounds": {
-      "morning": "assets/bg/cave_morning.png"
-    },
+    "background": "assets/bg/cave.png",
     "lodging": false,
     "connections": [
       {
@@ -380,6 +414,7 @@
       }
     ],
     "activities": [],
-    "snakeCanAppear": false
+    "snakeCanAppear": false,
+    "hideTravel": true
   }
 ]

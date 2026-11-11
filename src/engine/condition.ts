@@ -17,6 +17,7 @@ export function evaluateCondition(cond: FlagCondition, state: GameState): boolea
     case 'timeAfter': return state.timeMinutes >= cond.minutes;
     case 'dayEquals': return state.day === cond.day;
     case 'companionIs': return state.companion === cond.companion;
+    case 'snakeActive': return state.snakeActiveInScene;
     case 'and': return cond.conditions.every((c) => evaluateCondition(c, state));
     case 'or': return cond.conditions.some((c) => evaluateCondition(c, state));
     case 'not': return !evaluateCondition(cond.condition, state);

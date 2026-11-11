@@ -1,0 +1,17 @@
+rules_version = '2';
+// 취하리 방명록: 누구나 읽기, 새 메모만 쓰기(텍스트 1~120자). 수정·삭제는 콘솔에서만.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /guestbook/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 120
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

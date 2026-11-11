@@ -3,13 +3,13 @@
     "id": "telescope_at_bohyeonsan",
     "itemId": "telescope",
     "placeId": "bohyeonsan",
-    "resultText": "망원경 너머, 산자락에 작은 절이 보인다. 봉림사다.",
+    "resultText": "망원경 너머, 빽빽한 나무들 사이로 고즈넉한 기와지붕이 보인다. 봉림사다.",
     "effects": [
       {
         "type": "setFlag",
         "key": "found_bonglimsa",
         "value": true,
-        "overlay": "봉림사를 발견했다"
+        "overlay": "알게 된 것: 봉림사의 위치"
       }
     ]
   },
@@ -17,14 +17,160 @@
     "id": "telescope_at_bonglimsa",
     "itemId": "telescope",
     "placeId": "bonglimsa",
-    "resultText": "[TODO] 망원경 너머, 산 중턱에 검은 동굴 입구가 보인다.",
+    "requires": {
+      "type": "and",
+      "conditions": [
+        {
+          "type": "dayEquals",
+          "day": 3
+        },
+        {
+          "type": "hasItem",
+          "itemId": "dog"
+        }
+      ]
+    },
+    "resultText": "망원경 너머, 산 중턱에 음산한 기운을 뿜어내는 검은 동굴 입구가 보인다.",
     "effects": [
       {
         "type": "setFlag",
         "key": "found_cave",
         "value": true,
-        "overlay": "동굴을 발견했다 (마지막 날, 강아지와 함께라면 갈 수 있다)"
+        "overlay": "알게 된 것: 지네 동굴의 위치"
+      }
+    ],
+    "background": "assets/bg/bonglimsa_lookout.png"
+  },
+  {
+    "id": "telescope_at_bonglimsa_fog",
+    "itemId": "telescope",
+    "placeId": "bonglimsa",
+    "resultText": "망원경으로 산 중턱의 검은 틈을 비춰 보았지만, 짙은 안개가 걸려 있어 아무것도 보이지 않는다. 안개는 여행 마지막 날쯤에나 걷힐 것 같다. 그때 냄새로 길을 찾아 줄 든든한 동행이 곁에 있다면 좋을 텐데.",
+    "background": "assets/bg/bonglimsa_lookout.png"
+  },
+  {
+    "id": "car_rental_any",
+    "itemId": "car_rental",
+    "resultText": "차키를 짤랑거리며 주머니에 챙겨 넣었다. 언제든 든든하게 떠날 수 있다."
+  },
+  {
+    "id": "salt_at_cave",
+    "itemId": "salt",
+    "sceneId": "cave_boss",
+    "resultText": "백사의 비늘에 소금을 힘껏 집어 던졌다! 하얀 연기가 피어오르며 백사가 고통에 몸부림친다.",
+    "effects": [
+      {
+        "type": "setFlag",
+        "key": "defeated_snake_at_cave",
+        "value": true
+      },
+      {
+        "type": "finish"
       }
     ]
+  },
+  {
+    "id": "salt_vs_snake",
+    "itemId": "salt",
+    "requires": {
+      "type": "snakeActive"
+    },
+    "resultText": "소금을 한 줌 쥐어 냅다 뿌렸다! 칙- 하는 소리와 함께 수상한 자가 안개처럼 흩어졌다.",
+    "effects": [
+      {
+        "type": "dispelSnake"
+      }
+    ]
+  },
+  {
+    "id": "red_bean_at_cave",
+    "itemId": "red_bean",
+    "sceneId": "cave_boss",
+    "resultText": "백사를 향해 붉은 팥을 세차게 뿌렸다! 백사가 끔찍한 비명을 지르며 어둠 속으로 물러선다.",
+    "effects": [
+      {
+        "type": "setFlag",
+        "key": "defeated_snake_at_cave",
+        "value": true
+      },
+      {
+        "type": "finish"
+      }
+    ]
+  },
+  {
+    "id": "red_bean_vs_snake",
+    "itemId": "red_bean",
+    "requires": {
+      "type": "snakeActive"
+    },
+    "resultText": "붉은 팥을 세차게 던지자, 소름 돋던 공기가 걷히며 수상한 형체가 자취를 감췄다.",
+    "effects": [
+      {
+        "type": "dispelSnake"
+      }
+    ]
+  },
+  {
+    "id": "dog_at_bonglimsa",
+    "itemId": "dog",
+    "placeId": "bonglimsa",
+    "requires": {
+      "type": "not",
+      "condition": {
+        "type": "snakeActive"
+      }
+    },
+    "resultText": "강아지가 산 중턱 어딘가를 향해 낮게 으르렁거리며 냄새를 추적하려는 듯 킁킁거린다."
+  },
+  {
+    "id": "dog_vs_snake",
+    "itemId": "dog",
+    "requires": {
+      "type": "snakeActive"
+    },
+    "resultText": "강아지가 털을 곤두세우고 앞의 사람을 향해 매섭게 짖는다! 저 사람, 정체가 뭐지?"
+  },
+  {
+    "id": "dog_any",
+    "itemId": "dog",
+    "requires": {
+      "type": "not",
+      "condition": {
+        "type": "snakeActive"
+      }
+    },
+    "resultText": "머리를 쓰다듬자 꼬리를 프로펠러처럼 세차게 흔든다. 긴장된 여행길에 큰 위로가 된다."
+  },
+  {
+    "id": "cat_at_bonglimsa",
+    "itemId": "cat",
+    "placeId": "bonglimsa",
+    "requires": {
+      "type": "not",
+      "condition": {
+        "type": "snakeActive"
+      }
+    },
+    "resultText": "고양이가 절 마당 한쪽에서 나비를 쫓으며 평화롭게 뒹굴거린다. 귀엽다."
+  },
+  {
+    "id": "cat_vs_snake",
+    "itemId": "cat",
+    "requires": {
+      "type": "snakeActive"
+    },
+    "resultText": "고양이는 내 어깨 위에서 늘어지게 하품을 할 뿐, 앞의 이상한 상황엔 전혀 관심이 없다."
+  },
+  {
+    "id": "cat_any",
+    "itemId": "cat",
+    "requires": {
+      "type": "not",
+      "condition": {
+        "type": "snakeActive"
+      }
+    },
+    "resultText": "턱을 긁어주니 기분 좋은 골골송을 부른다. 귀엽지만 당장 눈앞의 여행에는 별 도움이 안 된다."
   }
 ]

@@ -19,6 +19,7 @@ export function createInitialState(content: GameContent, now: number = Date.now(
     flags: {},
     strikes: 0,
     snakeActiveInScene: false,
+    doneToday: [],
     visitedPlaces: [],
     visitedScenes: [],
     saveVersion: SAVE_VERSION,

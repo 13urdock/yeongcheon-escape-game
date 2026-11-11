@@ -11,7 +11,7 @@ export const SNAKE_CHANCE = 0.2;     // 백사 확률 등장
 export const SNAKE_FIXED_TIME = 1200; // 20:00 — 출렁다리/짚라인 백사 확정 등장 시각 (운영 09~17시, 영업 종료 후 백사)
 export const MAX_STRIKES = 3;
 export const SAVE_KEY = 'yeongcheon_save_v1';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;  // 2026-11-06: doneToday 추가 + 씬 정리 → 예전 세이브는 버림
 export const BONGLIMSA_OPEN = 300;   // 05:00 봉림사 개방
 export const BONGLIMSA_EARLY = 540;  // 09:00 — 이 전 도착 시 hidden 조건
 
@@ -28,3 +28,8 @@ export const encounterMissFlag = (id: string) => `encounter_miss_${id}`;
 // UI 문구
 export const CLOSED_NOTICE = '지금은 운영 시간이 아니다.';
 export const NO_REACTION_TEXT = '지금은 쓸 수 없을 것 같다.';
+export const NEEDS_DEFAULT_TEXT = '포도알이 모자란다.';
+
+// 오늘 한 행동 기록 키
+export const doneChoiceKey = (id: string) => `choice:${id}`;
+export const doneActivityKey = (id: string) => `activity:${id}`;

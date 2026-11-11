@@ -2,6 +2,8 @@
 import type { FlagValue } from './effect';
 
 export type EndingType = 'normal' | 'bad' | 'happy' | 'hidden';
+// 엔딩에 들어온 경로: 삼진 / 22시 숙소 마감 / 최종 평가(finish·마지막 날 숙박)
+export type EndingReason = 'strikes' | 'timeout' | 'final';
 
 export interface GameState {
   // 진행
@@ -20,6 +22,9 @@ export interface GameState {
   // 백사 시스템
   strikes: number;              // MAX_STRIKES 도달 → 즉시 배드엔딩
   snakeActiveInScene: boolean;  // 현재 씬 백사 굴림 결과 (렌더 분기용)
+
+  // 오늘 이미 한 행동 (하루 1회 선택지 'choice:<id>', 할 일 'activity:<id>'). 다음 날 비움
+  doneToday: string[];
 
   // 기록
   visitedPlaces: string[];
